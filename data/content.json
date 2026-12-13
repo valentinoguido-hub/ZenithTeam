@@ -1,0 +1,143 @@
+{
+  "site": {
+    "name": "Zenith Team",
+    "handle": "@zenithteam",
+    "tagline": "Siempre hacia lo más alto.",
+    "bio": "Equipo de Rocket League. Novedades de jugadores, partidos y prensa.",
+    "email": "",
+    "instagram": "",
+    "x": "",
+    "twitch": "",
+    "youtube": "",
+    "tiktok": "",
+    "discord": ""
+  },
+  "posts": [
+    {
+      "id": "ejemplo-1",
+      "title": "Bienvenidos a Zenith Team",
+      "text": "Publicación de ejemplo. Desde el panel de administración puedes editarla o borrarla.",
+      "category": "Equipo",
+      "date": "2026-12-12",
+      "images": [],
+      "pinned": true
+    },
+    {
+      "id": "ejemplo-2",
+      "title": "Aquí irán los resultados",
+      "text": "Ejemplo de publicación de partido: rival, marcador, torneo y lo más destacado.",
+      "category": "Partidos",
+      "date": "2026-12-11",
+      "images": [],
+      "pinned": false
+    },
+    {
+      "id": "ejemplo-3",
+      "title": "Presenta a tus jugadores",
+      "text": "Ejemplo de publicación de jugador: nick, rol y una foto.",
+      "category": "Jugadores",
+      "date": "2026-12-10",
+      "images": [],
+      "pinned": false
+    },
+    {
+      "id": "ejemplo-4",
+      "title": "Sala de prensa",
+      "text": "Ejemplo de comunicado oficial del equipo.",
+      "category": "Prensa",
+      "date": "2026-12-09",
+      "images": [],
+      "pinned": false
+    }
+  ],
+  "matches": [
+    {
+      "id": "m-1",
+      "game": "3v3",
+      "tournament": "Torneo de ejemplo",
+      "rival": "Rival de ejemplo A",
+      "us": 2,
+      "them": 0,
+      "date": "2026-12-11",
+      "link": ""
+    },
+    {
+      "id": "m-2",
+      "game": "3v3",
+      "tournament": "Torneo de ejemplo",
+      "rival": "Rival de ejemplo B",
+      "us": 1,
+      "them": 2,
+      "date": "2026-12-08",
+      "link": ""
+    },
+    {
+      "id": "m-3",
+      "game": "3v3",
+      "tournament": "Liga de ejemplo",
+      "rival": "Rival de ejemplo C",
+      "us": 3,
+      "them": 1,
+      "date": "2026-12-04",
+      "link": ""
+    }
+  ],
+  "players": [
+    {
+      "id": "j-1",
+      "name": "morta",
+      "role": "Jugador",
+      "photo": "",
+      "r1": "",
+      "r2": "",
+      "r3": "",
+      "link": ""
+    }
+  ],
+  "stats": {
+    "played": 1729,
+    "wins": 843,
+    "goals": 4506,
+    "assists": 2152,
+    "saves": 4191,
+    "playtime": "5 días, 6 h 41 min",
+    "aerial": 516,
+    "long": 253,
+    "backwards": 31,
+    "overtime": 124,
+    "turtle": 31,
+    "updated": "2026-12-12",
+    "seasons": [
+      {
+        "n": 23,
+        "g": "oro",
+        "a": "oro",
+        "s": "oro"
+      },
+      {
+        "n": 22,
+        "g": "morado",
+        "a": "morado",
+        "s": "morado"
+      },
+      {
+        "n": 21,
+        "g": "turquesa",
+        "a": "turquesa",
+        "s": "turquesa"
+      },
+      {
+        "n": 20,
+        "g": "turquesa",
+        "a": "turquesa",
+        "s": "turquesa"
+      },
+      {
+        "n": 19,
+        "g": "turquesa",
+        "a": "",
+        "s": "turquesa"
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171426">
+<title>Zenith Team · Noticias</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/styles.css">
+<meta name="description" content="Zenith Team, equipo de Rocket League: resultados, jugadores, estadísticas y noticias.">
+<meta property="og:title" content="Zenith Team">
+<meta property="og:description" content="Noticias oficiales: jugadores, partidos y prensa.">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="./"><img src="assets/icon.png" alt="Inicio"><span>Zenith Team</span></a>
+  <nav class="main"><a href="#resultados">Resultados</a><a href="#noticias">Noticias</a><a href="#jugadores">Jugadores</a><a href="#estadisticas">Estadísticas</a></nav>
+</div></header>
+<main>
+  <section class="hero" id="hero" aria-label="Destacados"></section>
+  <section class="section wrap" id="resultados">
+    <div class="shead"><h2>Resultados</h2></div>
+    <div class="matches" id="matches"></div>
+    <div class="center"><button class="btn" id="more" hidden></button></div>
+  </section>
+  <section class="section wrap" id="noticias">
+    <div class="shead"><h2>Últimas noticias</h2><div class="tabs" id="tabs"></div></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </section>
+  <section class="section wrap" id="jugadores">
+    <div class="shead"><h2>Jugadores</h2></div>
+    <div class="players" id="players"></div>
+  </section>
+  <section class="section wrap" id="estadisticas">
+    <div class="shead"><h2>Estadísticas del club</h2><span class="date" id="updated"></span></div>
+    <div id="stats"></div>
+  </section>
+  <section class="about" id="equipo"><div class="wrap">
+    <h2 id="tagline"></h2>
+    <p id="bio"></p>
+    <div class="socials" id="socials"></div>
+  </div></section>
+</main>
+<footer><div class="wrap"><span id="foot"></span><span id="handle"></span></div></footer>
+<dialog id="viewer"><button class="close" id="close" aria-label="Cerrar">×</button><div class="post" id="post"></div></dialog>
+<script src="assets/common.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
