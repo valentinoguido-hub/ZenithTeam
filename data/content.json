@@ -23,15 +23,6 @@
       "date": "2026-12-12",
       "pinned": true,
       "id": "ejemplo-1"
-    },
-    {
-      "id": "ejemplo-3",
-      "title": "Presenta a tus jugadores",
-      "text": "Ejemplo de publicación de jugador: nick, rol y una foto.",
-      "category": "Jugadores",
-      "date": "2026-12-10",
-      "images": [],
-      "pinned": false
     }
   ],
   "matches": [
