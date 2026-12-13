@@ -136,8 +136,8 @@
     {
       "name": "Chocapinto22",
       "role": "Jugador",
-      "r1": "",
-      "r2": "Diamante I",
+      "r1": "Oro III",
+      "r2": "Platino II",
       "r3": "Platino II",
       "link": "",
       "photo": "uploads/mxleag7v-mtvk.jpg",
@@ -219,5 +219,6 @@
         "s": "turquesa"
       }
     ]
-  }
+  },
+  "tournaments": []
 }
