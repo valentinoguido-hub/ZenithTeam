@@ -223,16 +223,6 @@
   "tournaments": [],
   "schedule": [
     {
-      "id": "s1",
-      "name": "Modos Extra",
-      "mode": "Extra",
-      "time": "13:30",
-      "days": [
-        0,
-        6
-      ]
-    },
-    {
       "name": "2v2 Soccar",
       "mode": "2v2",
       "time": "22:30",
