@@ -233,19 +233,6 @@
       ]
     },
     {
-      "id": "s2",
-      "name": "Modos Extra",
-      "mode": "Extra",
-      "time": "17:30",
-      "days": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ]
-    },
-    {
       "name": "2v2 Soccar",
       "mode": "2v2",
       "time": "22:30",
