@@ -109,6 +109,29 @@ a.match:hover{background:var(--panel)}
 .medal.oro{background:#f0c14b}.medal.morado{background:var(--morado)}.medal.turquesa{background:var(--celeste)}
 .medal.oro,.medal.turquesa{color:var(--negro)}.medal.morado{color:var(--blanco)}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+body.view-torneos main>:not(#torneos){display:none}
+body:not(.view-torneos) #torneos{display:none}
+#torneos{min-height:70vh;padding-bottom:72px}
+.tour{position:relative;background:var(--negro);border-left:3px solid var(--celeste);margin-bottom:12px}
+.tour.done{border-left-color:var(--morado)}
+.thead{display:flex;align-items:center;gap:24px;padding:22px 24px;flex-wrap:wrap}
+.when{min-width:150px;display:flex;flex-direction:column}
+.when b{font:800 46px/1 var(--titular)}
+.when span{font-size:12px;color:var(--suave)}
+.timg{width:96px;height:96px;object-fit:cover}
+.tinfo{flex:1;min-width:200px}
+.tinfo h3{font-size:30px;font-style:italic}
+.tinfo p{color:var(--suave);white-space:pre-line;margin-top:6px;overflow-wrap:anywhere}
+.tside{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.state{font:700 20px var(--titular);text-transform:uppercase;color:var(--celeste)}
+.done .state{color:var(--suave)}
+.lineup{display:flex;flex-wrap:wrap;gap:20px;border-top:1px solid var(--linea);padding:18px 24px}
+.lineup figure{width:120px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.lineup img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:2px solid var(--morado);background:var(--fondo);display:block}
+.lineup figcaption{font:700 16px var(--titular);text-transform:uppercase;margin-top:8px;overflow-wrap:anywhere}
+.editing .thead{padding-right:64px}
+.pick{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--blanco);margin:6px 0}
+.pick img{width:36px;height:36px;border-radius:50%;object-fit:cover}
 .about{margin-top:88px;background:linear-gradient(100deg,var(--morado),#3a1d75);padding:64px 0}
 .about h2{font-size:clamp(42px,6vw,84px);font-style:italic;margin-bottom:16px}
 .about p{max-width:56ch;white-space:pre-line}
@@ -192,6 +215,7 @@ nav.main a{font-size:14px}
 .row{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:720px){.tside{align-items:flex-start}.lineup{gap:14px;padding:16px}.lineup figure{width:104px}.lineup img{width:76px;height:76px}}
 </style>
 <meta name="description" content="Zenith Team, equipo de Rocket League: resultados, jugadores, estadísticas y noticias.">
 <meta property="og:title" content="Zenith Team">
@@ -200,10 +224,14 @@ nav.main a{font-size:14px}
 <body>
 <header><div class="wrap">
   <a class="brand" href="./"><img src="assets/icon.png" alt="Inicio"><span id="brandname">Zenith Team</span></a>
-  <nav class="main"><a href="#resultados" data-t="navResults">Resultados</a><a href="#noticias" data-t="navNews">Noticias</a><a href="#jugadores" data-t="navPlayers">Jugadores</a><a href="#estadisticas" data-t="navStats">Estadísticas</a></nav>
+  <nav class="main"><a href="#torneos" data-t="navTournaments">Torneos</a><a href="#resultados" data-t="navResults">Resultados</a><a href="#noticias" data-t="navNews">Noticias</a><a href="#jugadores" data-t="navPlayers">Jugadores</a><a href="#estadisticas" data-t="navStats">Estadísticas</a></nav>
 </div></header>
 <main>
   <section class="hero" id="hero" aria-label="Destacados"></section>
+  <section class="section wrap" id="torneos">
+    <div class="shead"><h2 data-t="tournaments">Torneos</h2><span class="date" data-t="timezone">Horarios de Chile</span><button class="btn primary adm" id="addtour" hidden>+ Torneo</button><div class="tabs" id="tourtabs"></div></div>
+    <div id="tours"></div>
+  </section>
   <section class="section wrap" id="resultados">
     <div class="shead"><h2 data-t="results">Resultados</h2><button class="btn primary adm" id="addmatch" hidden>+ Resultado</button></div>
     <div class="matches" id="matches"></div>
@@ -228,7 +256,7 @@ nav.main a{font-size:14px}
     <button class="btn light adm" id="editsite" hidden>✎ Editar equipo y redes</button>
   </div></section>
 </main>
-<footer><div class="wrap"><span id="foot"></span><span id="handle"></span><span>v5</span><button class="linkbtn" id="login">Ingresar</button></div></footer>
+<footer><div class="wrap"><span id="foot"></span><span id="handle"></span><span>v6</span><button class="linkbtn" id="login">Ingresar</button></div></footer>
 <div id="adminbar" hidden><span>Modo admin</span><button class="btn light" id="all">✎ Editar todo</button><button class="btn" id="logout">Salir</button></div>
 <dialog id="editor"></dialog>
 <div id="status" role="status" hidden></div>
@@ -261,7 +289,8 @@ let tools = () => null;
 
 // Textos de la página que el admin puede cambiar
 const TEXTS = { navResults: 'Resultados', navNews: 'Noticias', navPlayers: 'Jugadores', navStats: 'Estadísticas',
-  results: 'Resultados', news: 'Últimas noticias', players: 'Jugadores', stats: 'Estadísticas del club', read: 'Leer noticia' };
+  results: 'Resultados', news: 'Últimas noticias', players: 'Jugadores', stats: 'Estadísticas del club', read: 'Leer noticia',
+  navTournaments: 'Torneos', tournaments: 'Torneos', timezone: 'Horarios de Chile' };
 const txt = key => content?.site?.texts?.[key] || TEXTS[key];
 
 /* Modo administrador: login y edición directa sobre la página.
@@ -299,7 +328,7 @@ async function readRemote() {
 // Aplica un cambio sobre la versión más reciente y la guarda
 async function commit(change, message) {
   const { data, sha } = await readRemote();
-  data.posts ||= []; data.matches ||= []; data.players ||= [];
+  data.posts ||= []; data.matches ||= []; data.players ||= []; data.tournaments ||= [];
   change(data);
   await api('data/content.json', { method: 'PUT', body: JSON.stringify({ message, sha, branch: gh.branch, content: toB64(JSON.stringify(data, null, 2) + '\n') }) });
   content = data;
@@ -311,7 +340,7 @@ async function uploadPhoto(dataUrl) {
   return path;
 }
 async function deletePhotos(paths) {
-  const used = new Set([...content.posts.flatMap(p => p.images), ...(content.players || []).map(p => p.photo), content.site.logo, content.site.heroImage, content.site.aboutImage]);
+  const used = new Set([...content.posts.flatMap(p => p.images), ...(content.players || []).map(p => p.photo), content.site.logo, content.site.heroImage, content.site.aboutImage, ...(content.tournaments || []).map(t => t.image)]);
   for (const path of paths.filter(p => p && p.startsWith('uploads/') && !used.has(p))) {
     try {
       const file = await api(path);
@@ -393,6 +422,15 @@ function openForm({ title, fields, values = {}, submit = 'Guardar', save, remove
       box.append(...(values[f.key] || []).map(row));
       read[f.key] = () => [...box.children].map(line => { const [n, g, a, s] = [...line.querySelectorAll('input, select')].map(x => x.value); return { n: Number(n), g, a, s }; });
       return el('div', {}, el('label', { textContent: f.label }), box, el('button', { type: 'button', className: 'btn', textContent: 'Agregar temporada', onclick: () => box.prepend(row()) }));
+    }
+    if (f.type === 'lineup') {
+      const chosen = new Set(values[f.key] || []);
+      const boxes = (content.players || []).map(p => el('label', { className: 'pick' },
+        el('input', { type: 'checkbox', value: p.id, checked: chosen.has(p.id) }),
+        el('img', { src: srcFor(p.photo || content.site.logo || 'assets/logo.jpg'), alt: '' }), p.name));
+      read[f.key] = () => boxes.map(b => b.querySelector('input')).filter(i => i.checked).map(i => i.value);
+      return el('div', {}, el('label', { textContent: f.label }), ...boxes,
+        el('p', { className: 'date', textContent: 'Para sumar a alguien a esta lista, agrégalo primero en la sección Jugadores.' }));
     }
     if (f.type === 'checkbox') {
       const input = el('input', { id, type: 'checkbox', checked: !!values[f.key] });
@@ -495,6 +533,29 @@ function editPlayer(p) {
   });
 }
 
+function editTour(t) {
+  openForm({
+    title: t ? 'Editar torneo' : 'Nuevo torneo', values: { ...(t || { date: today() }), photos: t?.image ? [t.image] : [] },
+    fields: [
+      { key: 'name', label: 'Nombre del torneo', required: true },
+      { key: 'mode', label: 'Modo', type: 'select', options: ['3v3', '2v2', '1v1'] },
+      { key: 'date', label: 'Fecha', type: 'date', required: true },
+      { key: 'time', label: 'Hora (de Chile)', type: 'time', required: true },
+      { key: 'players', label: 'Jugadores que participan', type: 'lineup' },
+      { key: 'info', label: 'Detalles (opcional)', type: 'textarea' },
+      { key: 'result', label: 'Resultado final (opcional, ej: 2.º lugar)' },
+      { key: 'link', label: 'Enlace del torneo (opcional)', type: 'url' },
+      { key: 'photos', label: 'Imagen del torneo (opcional)', type: 'photos', max: 1 }],
+    save: async ({ photos, ...d }) => {
+      let image = photos[0] || '';
+      if (image.startsWith('data:')) image = await uploadPhoto(image);
+      await commit(c => put(c.tournaments, { ...d, image, id: t?.id || newId('t') }), 'Torneo: ' + d.name);
+      if (t?.image && t.image !== image) await deletePhotos([t.image]);
+    },
+    remove: t && (async () => { await commit(c => { c.tournaments = c.tournaments.filter(x => x.id !== t.id); }, 'Borrar torneo'); await deletePhotos([t.image]); })
+  });
+}
+
 function editStats() {
   openForm({
     title: 'Estadísticas del club', values: content.stats || {},
@@ -519,7 +580,7 @@ function editSite() {
 }
 
 function editTexts() {
-  const names = { navResults: 'Menú: resultados', navNews: 'Menú: noticias', navPlayers: 'Menú: jugadores', navStats: 'Menú: estadísticas', results: 'Título de resultados', news: 'Título de noticias', players: 'Título de jugadores', stats: 'Título de estadísticas', read: 'Botón de la portada' };
+  const names = { navResults: 'Menú: resultados', navNews: 'Menú: noticias', navPlayers: 'Menú: jugadores', navStats: 'Menú: estadísticas', results: 'Título de resultados', navTournaments: 'Menú: torneos', tournaments: 'Título de torneos', timezone: 'Aviso de zona horaria', news: 'Título de noticias', players: 'Título de jugadores', stats: 'Título de estadísticas', read: 'Botón de la portada' };
   openForm({
     title: 'Títulos y menú',
     values: { ...Object.fromEntries(Object.keys(TEXTS).map(k => [k, txt(k)])), categories: CATEGORIES.join(', ') },
@@ -562,6 +623,7 @@ function openPanel() {
     el('h2', { textContent: 'Editar todo' }),
     ...group('Página', row('Nombre, lema, descripción y redes', editSite), row('Títulos, menú y categorías', editTexts), row('Logo y fondos', editImages), row('Estadísticas del club', editStats)),
     ...group('Noticias', row('Nueva noticia', () => editPost(), '+ Agregar'), ...sortPosts(content.posts).map(p => row(p.title, () => editPost(p)))),
+    ...group('Torneos', row('Nuevo torneo', () => editTour(), '+ Agregar'), ...(content.tournaments || []).map(t => row(`${t.name} (${t.mode})`, () => editTour(t)))),
     ...group('Resultados', row('Nuevo resultado', () => editMatch(), '+ Agregar'), ...content.matches.map(m => row(`${m.us} - ${m.them} ${m.rival}`, () => editMatch(m)))),
     ...group('Jugadores', row('Nuevo jugador', () => editPlayer(), '+ Agregar'), ...content.players.map(p => row(p.name, () => editPlayer(p)))),
     el('div', { className: 'actions' },
@@ -577,7 +639,7 @@ function openPanel() {
 }
 
 // Lápiz que aparece sobre cada elemento
-const EDITORS = { post: editPost, match: editMatch, player: editPlayer, stats: editStats, site: editSite };
+const EDITORS = { post: editPost, match: editMatch, player: editPlayer, tour: editTour, stats: editStats, site: editSite };
 tools = (type, item) => editing ? el('button', { type: 'button', className: 'pencil', textContent: '✎', title: 'Editar', ariaLabel: 'Editar',
   onclick: e => { e.preventDefault(); e.stopPropagation(); EDITORS[type](item); } }) : null;
 
@@ -642,6 +704,7 @@ if (editing) {
   $('#all').onclick = () => content && openPanel();
   $('#addpost').onclick = () => editPost();
   $('#addmatch').onclick = () => editMatch();
+  $('#addtour').onclick = () => editTour();
   $('#addplayer').onclick = () => editPlayer();
   $('#editstats').onclick = editStats;
   $('#editsite').onclick = editSite;
@@ -789,6 +852,63 @@ function renderStats() {
       el('div', {}, ...seasons)));
 }
 
+/* ---------- Torneos ---------- */
+let tourFilter = 'Todos';
+// Hora actual de Chile, comparable con la fecha y hora que escribe el admin
+function chileNow() {
+  const t = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(new Date()).map(x => [x.type, x.value]));
+  return Date.parse(`${t.year}-${t.month}-${t.day}T${t.hour}:${t.minute}Z`);
+}
+const startOf = t => Date.parse(`${t.date}T${t.time}Z`);
+function countdown(t) {
+  const min = Math.round((startOf(t) - chileNow()) / 60000);
+  if (min <= -180) return 'Finalizado';
+  if (min <= 0) return 'En juego';
+  const d = Math.floor(min / 1440), h = Math.floor(min % 1440 / 60), m = min % 60;
+  return 'Empieza en ' + [d && d + ' d', h && h + ' h', !d && m && m + ' min'].filter(Boolean).join(' ');
+}
+
+function renderTours() {
+  $('#tourtabs').replaceChildren(...['Todos', '1v1', '2v2', '3v3'].map(m =>
+    el('button', { className: 'tab' + (m === tourFilter ? ' on' : ''), textContent: m, onclick: () => { tourFilter = m; renderTours(); } })));
+  const all = (content.tournaments || []).filter(t => tourFilter === 'Todos' || t.mode === tourFilter);
+  const over = t => countdown(t) === 'Finalizado';
+  // Primero los próximos (el más cercano arriba) y después los finalizados
+  const list = [...all.filter(t => !over(t)).sort((a, b) => startOf(a) - startOf(b)), ...all.filter(over).sort((a, b) => startOf(b) - startOf(a))];
+  const cards = list.map(t => {
+    const state = countdown(t);
+    const lineup = (t.players || []).map(id => (content.players || []).find(p => p.id === id)).filter(Boolean);
+    return el('article', { className: 'tour' + (over(t) ? ' done' : '') },
+      tools('tour', t),
+      el('div', { className: 'thead' },
+        el('div', { className: 'when' }, el('b', { textContent: t.time }), el('span', { textContent: formatDate(t.date) })),
+        t.image && el('img', { className: 'timg', src: srcFor(t.image), alt: '' }),
+        el('div', { className: 'tinfo' },
+          el('div', { className: 'cat', textContent: 'Torneo ' + t.mode }),
+          el('h3', { textContent: t.name }),
+          t.info && el('p', { textContent: t.info })),
+        el('div', { className: 'tside' }, el('span', { className: 'state', textContent: state }),
+          t.result && el('b', { textContent: t.result }),
+          /^https?:\/\//i.test(t.link || '') && el('a', { className: 'chip', href: t.link, target: '_blank', rel: 'noopener', textContent: 'Ver torneo' }))),
+      lineup.length > 0 && el('div', { className: 'lineup' }, ...lineup.map(p => el('figure', {},
+        el('img', { src: srcFor(p.photo || content.site.logo || 'assets/logo.jpg'), alt: '' }),
+        el('figcaption', { textContent: p.name })))));
+  });
+  $('#tours').replaceChildren(...(cards.length ? cards : [el('p', { className: 'empty', textContent: 'No hay torneos programados.' })]));
+}
+setInterval(() => { if (content && !$('#editor').open) renderTours(); }, 60000);
+
+// "Torneos" es una pestaña aparte del inicio
+function showTab() {
+  const on = location.hash === '#torneos', was = document.body.classList.contains('view-torneos');
+  document.body.classList.toggle('view-torneos', on);
+  if (on) scrollTo(0, 0);
+  else if (was && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+window.addEventListener('hashchange', showTab);
+showTab();
+
 // Cada publicación tiene su propio enlace: tusitio.com/#id
 function openFromHash() {
   const dlg = $('#viewer');
@@ -823,16 +943,16 @@ function openFromHash() {
 // Vuelve a dibujar todo después de un cambio
 function refresh() {
   if (!content) return;
-  renderProfile(); renderHero(); renderMatches(); renderPlayers(); renderStats(); renderTabs(); renderGrid();
+  renderProfile(); renderHero(); renderMatches(); renderPlayers(); renderStats(); renderTabs(); renderGrid(); renderTours();
   if ($('#viewer').open) $('#viewer').close();
 }
 
 load().then(data => {
   content = data;
-  content.matches ||= []; content.players ||= [];
-  renderProfile(); renderHero(); renderMatches(); renderPlayers(); renderStats(); renderTabs(); renderGrid(); openFromHash();
+  content.matches ||= []; content.players ||= []; content.tournaments ||= [];
+  renderProfile(); renderHero(); renderMatches(); renderPlayers(); renderStats(); renderTabs(); renderGrid(); renderTours(); openFromHash();
   $('#more').onclick = () => { allMatches = !allMatches; renderMatches(); };
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  if (location.hash && location.hash !== '#torneos') document.getElementById(location.hash.slice(1))?.scrollIntoView();
   window.addEventListener('hashchange', openFromHash);
   $('#viewer').addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
   $('#viewer').addEventListener('click', e => { if (e.target.id === 'viewer') e.target.close(); });
