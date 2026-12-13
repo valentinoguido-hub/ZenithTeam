@@ -56,16 +56,6 @@
       "id": "m-2"
     },
     {
-      "id": "m-3",
-      "game": "3v3",
-      "tournament": "Liga de ejemplo",
-      "rival": "Rival de ejemplo C",
-      "us": 3,
-      "them": 1,
-      "date": "2026-12-04",
-      "link": ""
-    },
-    {
       "rival": "Rival Estándar",
       "us": 0,
       "them": 2,
