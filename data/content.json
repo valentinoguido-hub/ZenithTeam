@@ -23,6 +23,15 @@
       "date": "2026-12-12",
       "pinned": true,
       "id": "ejemplo-1"
+    },
+    {
+      "images": [],
+      "title": "Torneo 2v2",
+      "text": "En 7 minutos se jugara el torneo 2c2.",
+      "category": "Partidos",
+      "date": "2026-12-12",
+      "pinned": true,
+      "id": "n-mxl5t1fd"
     }
   ],
   "matches": [
