@@ -262,21 +262,6 @@
       "id": "s4"
     },
     {
-      "id": "s5",
-      "name": "Soccar o Heatseeker",
-      "mode": "Rotativo",
-      "time": "20:30",
-      "days": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ]
-    },
-    {
       "id": "s6",
       "name": "2v2 Soccar",
       "mode": "2v2",
