@@ -84,14 +84,14 @@
   ],
   "players": [
     {
-      "id": "j-1",
       "name": "morta",
-      "role": "Jugador",
-      "photo": "",
+      "role": "Capitán",
       "r1": "",
-      "r2": "",
-      "r3": "",
-      "link": ""
+      "r2": "Diamante III",
+      "r3": "Diamante II",
+      "link": "https://rocketleague.tracker.network/rocket-league/profile/steam/76561198997775576/overview",
+      "photo": "",
+      "id": "j-1"
     }
   ],
   "stats": {
