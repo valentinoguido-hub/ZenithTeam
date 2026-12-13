@@ -31,3 +31,4 @@ No agregues colaboradores al repositorio si quieres ser el único que edita.
 4. Cuando esté verificado, activa **Enforce HTTPS**.
 
 GitHub Pages es gratis; el dominio se paga aparte.
+.
