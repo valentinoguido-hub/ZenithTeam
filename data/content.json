@@ -246,14 +246,21 @@
       ]
     },
     {
-      "id": "s3",
       "name": "2v2 Soccar",
       "mode": "2v2",
-      "time": "17:30",
+      "time": "22:30",
       "days": [
         0,
         6
-      ]
+      ],
+      "players": [
+        "j-1",
+        "j-mxl583jv"
+      ],
+      "info": "",
+      "link": "",
+      "image": "",
+      "id": "s3"
     },
     {
       "name": "3v3 Soccar",
