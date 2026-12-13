@@ -52,14 +52,14 @@
   ],
   "matches": [
     {
-      "id": "m-1",
+      "rival": "Rival Estándar",
+      "us": 1,
+      "them": 3,
       "game": "3v3",
       "tournament": "Torneo de ejemplo",
-      "rival": "Rival de ejemplo A",
-      "us": 2,
-      "them": 0,
       "date": "2026-12-11",
-      "link": ""
+      "link": "",
+      "id": "m-1"
     },
     {
       "id": "m-2",
