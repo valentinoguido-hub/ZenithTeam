@@ -17,3 +17,8 @@ const MODES = { r1: '1v1', r2: '2v2', r3: '3v3' };
 const MEDALS = ['oro', 'morado', 'turquesa'];
 const STATS = { played: 'Partidos jugados', wins: 'Ganados', goals: 'Goles', assists: 'Asistencias', saves: 'Salvadas',
   aerial: 'Goles aéreos', long: 'Goles largos', backwards: 'Goles de espaldas', overtime: 'Goles en prórroga', turtle: 'Goles de tortuga' };
+
+// El modo administrador (editor.js) reemplaza estos valores al iniciar sesión
+let content, editing = false;
+let srcFor = path => path;
+let tools = () => null;

@@ -19,31 +19,36 @@
 <main>
   <section class="hero" id="hero" aria-label="Destacados"></section>
   <section class="section wrap" id="resultados">
-    <div class="shead"><h2>Resultados</h2></div>
+    <div class="shead"><h2>Resultados</h2><button class="btn primary adm" id="addmatch" hidden>+ Resultado</button></div>
     <div class="matches" id="matches"></div>
     <div class="center"><button class="btn" id="more" hidden></button></div>
   </section>
   <section class="section wrap" id="noticias">
-    <div class="shead"><h2>Últimas noticias</h2><div class="tabs" id="tabs"></div></div>
+    <div class="shead"><h2>Últimas noticias</h2><button class="btn primary adm" id="addpost" hidden>+ Noticia</button><div class="tabs" id="tabs"></div></div>
     <div class="grid" id="grid" aria-live="polite"></div>
   </section>
   <section class="section wrap" id="jugadores">
-    <div class="shead"><h2>Jugadores</h2></div>
+    <div class="shead"><h2>Jugadores</h2><button class="btn primary adm" id="addplayer" hidden>+ Jugador</button></div>
     <div class="players" id="players"></div>
   </section>
   <section class="section wrap" id="estadisticas">
-    <div class="shead"><h2>Estadísticas del club</h2><span class="date" id="updated"></span></div>
+    <div class="shead"><h2>Estadísticas del club</h2><span class="date" id="updated"></span><button class="btn primary adm" id="editstats" hidden>✎ Editar</button></div>
     <div id="stats"></div>
   </section>
   <section class="about" id="equipo"><div class="wrap">
     <h2 id="tagline"></h2>
     <p id="bio"></p>
     <div class="socials" id="socials"></div>
+    <button class="btn light adm" id="editsite" hidden>✎ Editar equipo y redes</button>
   </div></section>
 </main>
-<footer><div class="wrap"><span id="foot"></span><span id="handle"></span></div></footer>
+<footer><div class="wrap"><span id="foot"></span><span id="handle"></span><button class="linkbtn" id="login">Ingresar</button></div></footer>
+<div id="adminbar" hidden><span>Modo admin: toca ✎ para editar</span><button class="btn" id="logout">Salir</button></div>
+<dialog id="editor"></dialog>
+<div id="status" role="status" hidden></div>
 <dialog id="viewer"><button class="close" id="close" aria-label="Cerrar">×</button><div class="post" id="post"></div></dialog>
 <script src="assets/common.js"></script>
+<script src="assets/editor.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

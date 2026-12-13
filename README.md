@@ -14,17 +14,15 @@ Sitio estático (sin servidor) listo para GitHub Pages.
 3. *Permissions → Repository permissions → Contents*: **Read and write**.
 4. Copia el token (solo se muestra una vez).
 
-## 3. Publicar noticias
-La web pública no muestra ningún botón de administración. Entra escribiendo `.../admin.html`, escribe tu usuario, el repositorio, la rama `main` y pega el token.
-Puedes crear, editar, borrar y fijar publicaciones, registrar resultados de partidos, agregar jugadores con sus rangos, actualizar las estadísticas del club y cambiar el perfil y las redes.
-La portada muestra las 3 primeras publicaciones (las fijadas primero).
+## 3. Entrar como admin y editar
+1. En la web, al final de la página, pulsa **Ingresar** (o abre `.../admin.html`).
+2. La primera vez, en cada equipo, crea tu contraseña y pega el token. Después solo necesitas `admin` y tu contraseña.
+3. Verás lápices ✎ sobre noticias, resultados y jugadores, y botones **+** para agregar.
 
-**Si actualizas una página ya publicada**, no reemplaces tus carpetas `data` y `uploads`: ahí está tu contenido.
+**Cuida tu acceso:** el token queda cifrado con tu contraseña y solo en ese navegador. No uses una contraseña fácil, no lo configures en equipos ajenos y no compartas el token.
+No agregues colaboradores al repositorio si quieres ser el único que edita.
 
-**Quién puede editar:** solo quien tenga permiso de escritura en tu repositorio. No agregues colaboradores si quieres ser el único, y activa la verificación en dos pasos en tu cuenta de GitHub.
-
-**Cuida el token:** quien lo tenga puede cambiar la página. No lo compartas ni lo subas al repositorio.
-Si se filtra, bórralo en GitHub y crea otro.
+**Si actualizas la página**, no reemplaces tus carpetas `data` y `uploads`: ahí está tu contenido.
 
 ## 4. Dominio propio (opcional)
 1. Compra el dominio (por ejemplo `zenithteampro.com`, si está disponible) en un registrador.
