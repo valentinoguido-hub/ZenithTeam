@@ -220,5 +220,92 @@
       }
     ]
   },
-  "tournaments": []
+  "tournaments": [],
+  "schedule": [
+    {
+      "id": "s1",
+      "name": "Modos Extra",
+      "mode": "Extra",
+      "time": "13:30",
+      "days": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "s2",
+      "name": "Modos Extra",
+      "mode": "Extra",
+      "time": "17:30",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "s3",
+      "name": "2v2 Soccar",
+      "mode": "2v2",
+      "time": "17:30",
+      "days": [
+        0,
+        6
+      ]
+    },
+    {
+      "name": "3v3 Soccar",
+      "mode": "3v3",
+      "time": "20:30",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "players": [
+        "j-1",
+        "j-mxl583jv",
+        "j-mxl5kmn4"
+      ],
+      "info": "",
+      "link": "",
+      "image": "",
+      "id": "s4"
+    },
+    {
+      "id": "s5",
+      "name": "Soccar o Heatseeker",
+      "mode": "Rotativo",
+      "time": "20:30",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "s6",
+      "name": "2v2 Soccar",
+      "mode": "2v2",
+      "time": "21:30",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ]
 }
