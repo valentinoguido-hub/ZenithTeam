@@ -80,6 +80,16 @@
       "them": 1,
       "date": "2026-12-04",
       "link": ""
+    },
+    {
+      "rival": "Rival Estándar",
+      "us": 0,
+      "them": 2,
+      "game": "3v3",
+      "tournament": "Casual",
+      "date": "2026-12-12",
+      "link": "",
+      "id": "m-mxl54d39"
     }
   ],
   "players": [
