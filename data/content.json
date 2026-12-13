@@ -14,13 +14,15 @@
   },
   "posts": [
     {
-      "id": "ejemplo-1",
-      "title": "Bienvenidos a Zenith Team",
-      "text": "Publicación de ejemplo. Desde el panel de administración puedes editarla o borrarla.",
-      "category": "Equipo",
+      "images": [
+        "uploads/mxl55bux-9cl4.jpg"
+      ],
+      "title": "Zenith en decadencia.",
+      "text": "",
+      "category": "Prensa",
       "date": "2026-12-12",
-      "images": [],
-      "pinned": true
+      "pinned": true,
+      "id": "ejemplo-1"
     },
     {
       "id": "ejemplo-2",
