@@ -25,13 +25,13 @@
       "id": "ejemplo-1"
     },
     {
-      "id": "ejemplo-2",
-      "title": "Aquí irán los resultados",
+      "images": [],
+      "title": "RESULTADOS",
       "text": "Ejemplo de publicación de partido: rival, marcador, torneo y lo más destacado.",
       "category": "Partidos",
-      "date": "2026-12-11",
-      "images": [],
-      "pinned": false
+      "date": "2026-12-12",
+      "pinned": false,
+      "id": "ejemplo-2"
     },
     {
       "id": "ejemplo-3",
