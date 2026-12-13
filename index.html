@@ -6,33 +6,219 @@
 <meta name="theme-color" content="#171426">
 <title>Zenith Team · Noticias</title>
 <link rel="icon" href="assets/icon.png">
-<link rel="stylesheet" href="assets/styles.css?v=3">
+<style>
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-style:normal;font-display:swap;src:url(assets/fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:800;font-style:normal;font-display:swap;src:url(assets/fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-style:italic;font-display:swap;src:url(assets/fonts/barlow-condensed-latin-700-italic.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:800;font-style:italic;font-display:swap;src:url(assets/fonts/barlow-condensed-latin-800-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-style:normal;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format('woff2')}
+:root{--morado:#7138D8;--celeste:#55D9F5;--negro:#171426;--blanco:#F4F0FF;
+--fondo:#0e0c19;--panel:#201c34;--linea:rgba(244,240,255,.12);--suave:rgba(244,240,255,.64);
+--titular:'Barlow Condensed','Arial Narrow',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--fondo);color:var(--blanco);font:400 15px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,.brand{font-family:var(--titular);font-weight:800;text-transform:uppercase;line-height:1;overflow-wrap:anywhere}
+a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+header{position:sticky;top:0;z-index:5;background:var(--fondo);border-bottom:1px solid var(--linea)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:22px;font-style:italic;white-space:nowrap}
+.brand img{width:40px;height:40px;border-radius:4px}
+nav.main{display:flex;gap:28px;margin-right:auto;margin-left:28px}
+nav.main a,.navlink{font:700 16px var(--titular);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;color:var(--suave)}
+nav.main a:hover,.navlink:hover{color:var(--celeste)}
+.chip,.btn{font:600 12px Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;border-radius:3px;border:1px solid var(--linea);background:transparent;color:var(--blanco);padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+.chip:hover,.btn:hover{border-color:var(--celeste)}
+.btn.primary{background:var(--morado);border-color:var(--morado)}
+.btn.primary:hover{filter:brightness(1.12)}
+.btn.light{background:var(--celeste);border-color:var(--celeste);color:var(--negro)}
+.btn.danger{color:#ff9db0}
+.btn:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
+
+.hero{position:relative;height:min(660px,calc(100vh - 110px));min-height:460px;overflow:hidden;background:linear-gradient(115deg,var(--negro) 25%,#3a1d75 75%,var(--morado))}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .mark{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:min(620px,55%);mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 65%,transparent);mask-image:radial-gradient(closest-side,#000 65%,transparent)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(0deg,var(--fondo),transparent 45%),linear-gradient(90deg,rgba(14,12,25,.85),transparent 65%)}
+.hero .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding-bottom:48px}
+.hero h1{font-size:clamp(46px,7vw,104px);font-style:italic;max-width:11em;margin:8px 0 24px;line-height:.92}
+.tag{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;background:var(--celeste);color:var(--negro);padding:3px 10px;border-radius:2px}
+.dots{position:absolute;right:32px;bottom:32px;display:flex;gap:6px}
+.dots button{width:34px;height:4px;border:0;background:var(--linea);cursor:pointer}
+.dots button.on{background:var(--celeste)}
+
+.section{padding-top:72px}
+.shead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.shead h2{font-size:clamp(36px,4.5vw,60px);font-style:italic}
+.matches{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.match{background:var(--negro);border-top:3px solid var(--linea);padding:18px 20px;text-decoration:none;display:block}
+.match.v{border-top-color:var(--celeste)}
+.match.d{border-top-color:var(--morado)}
+a.match:hover{background:var(--panel)}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--suave)}
+.team{display:flex;justify-content:space-between;align-items:center;gap:12px;font:800 28px var(--titular);text-transform:uppercase;margin-top:10px}
+.team span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team.lost{color:var(--suave)}
+.match .foot{display:flex;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--linea);font-size:12px;color:var(--suave)}
+.match .res{font-weight:600;text-transform:uppercase;color:var(--blanco)}
+.center{text-align:center;margin-top:24px}
+
+.tabs{display:flex;gap:6px;overflow-x:auto}
+.tab{background:none;border:1px solid var(--linea);border-radius:3px;color:var(--suave);font:700 15px var(--titular);text-transform:uppercase;letter-spacing:.08em;padding:8px 16px;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--blanco);border-color:var(--blanco);color:var(--negro)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 16px}
+.card{background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;align-self:start;min-width:0}
+.card.big{grid-column:span 2;grid-row:span 2}
+.card .pic{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,var(--negro),var(--morado));margin-bottom:14px}
+.card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card .pic img.ph{object-fit:contain;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 60%,transparent);mask-image:radial-gradient(closest-side,#000 60%,transparent)}
+.card:hover .pic img{transform:scale(1.05)}
+.card h3{font-size:26px;margin-top:4px}
+.card.big h3{font-size:clamp(28px,3.6vw,52px);font-style:italic}
+.card:hover h3{color:var(--celeste)}
+.cat{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--celeste);margin-bottom:4px}
+.date{color:var(--suave);font-size:12px}
+.empty{grid-column:1/-1;color:var(--suave);padding:40px 0}
+
+.players{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.player{background:var(--negro)}
+.player .pic{aspect-ratio:1;overflow:hidden;background:linear-gradient(160deg,var(--negro),var(--morado))}
+.player .pic img{width:100%;height:100%;object-fit:cover}
+.player .pic img.ph{object-fit:contain;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 60%,transparent);mask-image:radial-gradient(closest-side,#000 60%,transparent)}
+.pdata{padding:18px}
+.player h3{font-size:36px;font-style:italic;margin-bottom:12px}
+.rank{--c:#7d7a90;display:flex;justify-content:space-between;gap:10px;border-left:3px solid var(--c);background:var(--fondo);padding:7px 12px;margin-bottom:4px;font-size:12px}
+.rank b{color:var(--c);text-transform:uppercase;letter-spacing:.05em}
+.rk-bronce{--c:#d08a5b}.rk-plata{--c:#c3cbd8}.rk-oro{--c:#f0c14b}.rk-platino{--c:#55D9F5}.rk-diamante{--c:#5b9cff}
+.rk-campeon{--c:#b587ff}.rk-gran{--c:#ff6b7a}.rk-leyenda{--c:#F4F0FF}
+.player .chip{margin-top:12px}
+.bigstats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.stat{background:var(--negro);border-top:3px solid var(--morado);padding:18px 20px;display:flex;flex-direction:column}
+.stat span{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--celeste)}
+.stat b{font:800 clamp(40px,4.5vw,64px)/1.1 var(--titular)}
+.stat small{color:var(--suave)}
+.scols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;align-items:start}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--negro);padding:12px 20px;margin-bottom:3px;min-height:52px}
+.srow span{color:var(--suave);text-transform:uppercase;font-size:12px;letter-spacing:.08em}
+.srow b{font:800 24px var(--titular);text-align:right}
+.medals{display:flex;gap:12px}
+.medal{display:grid;place-items:center;width:28px;height:28px;border-radius:4px;border:1px solid var(--linea);font:800 15px var(--titular);color:var(--suave)}
+.medal.oro{background:#f0c14b}.medal.morado{background:var(--morado)}.medal.turquesa{background:var(--celeste)}
+.medal.oro,.medal.turquesa{color:var(--negro)}.medal.morado{color:var(--blanco)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.about{margin-top:88px;background:linear-gradient(100deg,var(--morado),#3a1d75);padding:64px 0}
+.about h2{font-size:clamp(42px,6vw,84px);font-style:italic;margin-bottom:16px}
+.about p{max-width:56ch;white-space:pre-line}
+.socials{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.socials:empty{display:none}
+.socials .chip{border-color:rgba(244,240,255,.45)}
+footer{padding:36px 0;color:var(--suave);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.notice{background:var(--morado);text-align:center;font-size:13px;padding:6px 12px}
+
+dialog{margin:auto;border:1px solid var(--linea);border-radius:6px;background:var(--negro);color:var(--blanco);width:min(1040px,94vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(8,6,16,.86)}
+.post{display:grid;grid-template-columns:1.25fr 1fr}
+.post.solo{grid-template-columns:1fr}
+.media{position:relative;background:#08060f;display:flex;align-items:center;justify-content:center;min-height:320px}
+.media img{width:100%;max-height:88vh;object-fit:contain;display:block}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:3px;border:0;background:rgba(23,20,38,.8);color:var(--blanco);cursor:pointer;font-size:18px}
+.arrow.prev{left:10px}.arrow.next{right:10px}
+.count{position:absolute;bottom:10px;font-size:12px;background:rgba(23,20,38,.8);padding:2px 10px}
+.info{padding:32px}
+.info h2{font-size:38px;margin:4px 0 10px}
+.body{white-space:pre-wrap;overflow-wrap:anywhere;margin:20px 0}
+.close{position:sticky;top:10px;float:right;margin:10px 10px -46px 0;z-index:2;width:36px;height:36px;border-radius:3px;border:0;background:var(--fondo);color:var(--blanco);cursor:pointer;font-size:18px}
+/* admin */
+.season{display:grid;grid-template-columns:80px repeat(3,1fr) 44px;gap:6px;margin-bottom:6px}
+@media(max-width:600px){.season{grid-template-columns:1fr 1fr}}
+label{display:block;font-size:12px;font-weight:600;color:var(--suave);margin:14px 0 6px}
+input:not([type=checkbox]):not([type=file]),textarea,select{width:100%;background:var(--negro);border:1px solid var(--linea);border-radius:10px;color:var(--blanco);font:inherit;padding:10px 12px}
+input:focus,textarea:focus,select:focus{border-color:var(--celeste);outline:none}
+textarea{min-height:110px;resize:vertical}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.check{display:flex;gap:8px;align-items:center;color:var(--blanco)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.thumb{width:96px}
+.thumb img{width:96px;height:96px;object-fit:cover;border-radius:10px;display:block}
+.thumb div{display:flex;justify-content:space-between;margin-top:4px}
+.thumb button{background:var(--negro);border:1px solid var(--linea);color:var(--blanco);border-radius:6px;width:30px;cursor:pointer}
+.hint{color:var(--suave);font-size:13px}
+#status{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;width:max-content;max-width:92vw;background:var(--blanco);color:var(--negro);border-radius:12px;padding:10px 18px;font-size:13px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#editor{width:min(560px,94vw);padding:28px}
+#editor h2{font-size:34px;font-style:italic}
+.error{color:#ff9db0;font-weight:600;margin-top:14px}
+.error:empty{display:none}
+#editor h3{font:800 22px var(--titular);text-transform:uppercase;color:var(--celeste);margin:22px 0 4px}
+#editor .row{display:flex;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid var(--linea)}
+#editor .row span{min-width:0;flex:1;overflow-wrap:anywhere}
+#status{z-index:30}
+.linkbtn{background:none;border:0;color:var(--suave);font:inherit;cursor:pointer;text-decoration:underline}
+.player,.match,.card{position:relative}
+.pencil{position:absolute;top:8px;right:8px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:var(--celeste);color:var(--negro);font-size:19px;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+.hero .pencil{position:static;margin-bottom:12px}
+.editing .match .meta{padding-right:36px}
+.editing footer{padding-bottom:100px}
+#adminbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:14px;background:var(--morado);padding:8px 8px 8px 18px;border-radius:6px;font-size:13px;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.editing #status{bottom:80px}
+@media(max-width:1000px){
+.bigstats{grid-template-columns:repeat(2,1fr)}
+.stat:first-child{grid-column:span 2}
+.scols{grid-template-columns:1fr}
+.matches{grid-template-columns:repeat(2,1fr)}
+.grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:720px){
+.wrap{padding:0 16px}
+.brand span{display:none}
+nav.main{gap:14px;margin:0;overflow-x:auto;flex:1}
+nav.main a{font-size:14px}
+.navlink{font-size:13px}
+.hero{height:78vh}
+.hero .mark{width:110%;right:-5%;top:36%}
+.hero .wrap{padding-bottom:56px}
+.dots{left:16px;right:auto;bottom:24px}
+.section{padding-top:48px}
+.matches{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.match{flex:0 0 84%;scroll-snap-align:start}
+.grid{grid-template-columns:1fr}
+.card.big{grid-column:auto;grid-row:auto}
+.post,.cols{grid-template-columns:1fr}
+.media{min-height:240px}
+.row{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 <meta name="description" content="Zenith Team, equipo de Rocket League: resultados, jugadores, estadísticas y noticias.">
 <meta property="og:title" content="Zenith Team">
 <meta property="og:description" content="Noticias oficiales: jugadores, partidos y prensa.">
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="./"><img src="assets/icon.png" alt="Inicio"><span>Zenith Team</span></a>
-  <nav class="main"><a href="#resultados">Resultados</a><a href="#noticias">Noticias</a><a href="#jugadores">Jugadores</a><a href="#estadisticas">Estadísticas</a></nav>
+  <a class="brand" href="./"><img src="assets/icon.png" alt="Inicio"><span id="brandname">Zenith Team</span></a>
+  <nav class="main"><a href="#resultados" data-t="navResults">Resultados</a><a href="#noticias" data-t="navNews">Noticias</a><a href="#jugadores" data-t="navPlayers">Jugadores</a><a href="#estadisticas" data-t="navStats">Estadísticas</a></nav>
 </div></header>
 <main>
   <section class="hero" id="hero" aria-label="Destacados"></section>
   <section class="section wrap" id="resultados">
-    <div class="shead"><h2>Resultados</h2><button class="btn primary adm" id="addmatch" hidden>+ Resultado</button></div>
+    <div class="shead"><h2 data-t="results">Resultados</h2><button class="btn primary adm" id="addmatch" hidden>+ Resultado</button></div>
     <div class="matches" id="matches"></div>
     <div class="center"><button class="btn" id="more" hidden></button></div>
   </section>
   <section class="section wrap" id="noticias">
-    <div class="shead"><h2>Últimas noticias</h2><button class="btn primary adm" id="addpost" hidden>+ Noticia</button><div class="tabs" id="tabs"></div></div>
+    <div class="shead"><h2 data-t="news">Últimas noticias</h2><button class="btn primary adm" id="addpost" hidden>+ Noticia</button><div class="tabs" id="tabs"></div></div>
     <div class="grid" id="grid" aria-live="polite"></div>
   </section>
   <section class="section wrap" id="jugadores">
-    <div class="shead"><h2>Jugadores</h2><button class="btn primary adm" id="addplayer" hidden>+ Jugador</button></div>
+    <div class="shead"><h2 data-t="players">Jugadores</h2><button class="btn primary adm" id="addplayer" hidden>+ Jugador</button></div>
     <div class="players" id="players"></div>
   </section>
   <section class="section wrap" id="estadisticas">
-    <div class="shead"><h2>Estadísticas del club</h2><span class="date" id="updated"></span><button class="btn primary adm" id="editstats" hidden>✎ Editar</button></div>
+    <div class="shead"><h2 data-t="stats">Estadísticas del club</h2><span class="date" id="updated"></span><button class="btn primary adm" id="editstats" hidden>✎ Editar</button></div>
     <div id="stats"></div>
   </section>
   <section class="about" id="equipo"><div class="wrap">
@@ -42,13 +228,620 @@
     <button class="btn light adm" id="editsite" hidden>✎ Editar equipo y redes</button>
   </div></section>
 </main>
-<footer><div class="wrap"><span id="foot"></span><span id="handle"></span><button class="linkbtn" id="login">Ingresar</button></div></footer>
-<div id="adminbar" hidden><span>Modo admin: toca ✎ para editar</span><button class="btn" id="logout">Salir</button></div>
+<footer><div class="wrap"><span id="foot"></span><span id="handle"></span><span>v5</span><button class="linkbtn" id="login">Ingresar</button></div></footer>
+<div id="adminbar" hidden><span>Modo admin</span><button class="btn light" id="all">✎ Editar todo</button><button class="btn" id="logout">Salir</button></div>
 <dialog id="editor"></dialog>
 <div id="status" role="status" hidden></div>
 <dialog id="viewer"><button class="close" id="close" aria-label="Cerrar">×</button><div class="post" id="post"></div></dialog>
-<script src="assets/common.js?v=3"></script>
-<script src="assets/editor.js?v=3"></script>
-<script src="assets/site.js?v=3"></script>
+<script>
+const CATEGORIES = ['Jugadores', 'Partidos', 'Prensa', 'Equipo'];
+const $ = (s, root = document) => root.querySelector(s);
+
+// Crea elementos usando siempre texto plano (evita que se inyecte HTML)
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.filter(c => c !== null && c !== undefined && c !== false));
+  return node;
+}
+const formatDate = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+const sortPosts = posts => [...posts].sort((a, b) => (b.pinned - a.pinned) || b.date.localeCompare(a.date));
+
+const RANKS = ['Bronce I', 'Bronce II', 'Bronce III', 'Plata I', 'Plata II', 'Plata III', 'Oro I', 'Oro II', 'Oro III',
+  'Platino I', 'Platino II', 'Platino III', 'Diamante I', 'Diamante II', 'Diamante III', 'Campeón I', 'Campeón II', 'Campeón III',
+  'Gran Campeón I', 'Gran Campeón II', 'Gran Campeón III', 'Leyenda Supersónica'];
+const MODES = { r1: '1v1', r2: '2v2', r3: '3v3' };
+const MEDALS = ['oro', 'morado', 'turquesa'];
+const STATS = { played: 'Partidos jugados', wins: 'Ganados', goals: 'Goles', assists: 'Asistencias', saves: 'Salvadas',
+  aerial: 'Goles aéreos', long: 'Goles largos', backwards: 'Goles de espaldas', overtime: 'Goles en prórroga', turtle: 'Goles de tortuga' };
+
+// El modo administrador (editor.js) reemplaza estos valores al iniciar sesión
+let content, editing = false;
+let srcFor = path => path;
+let tools = () => null;
+
+// Textos de la página que el admin puede cambiar
+const TEXTS = { navResults: 'Resultados', navNews: 'Noticias', navPlayers: 'Jugadores', navStats: 'Estadísticas',
+  results: 'Resultados', news: 'Últimas noticias', players: 'Jugadores', stats: 'Estadísticas del club', read: 'Leer noticia' };
+const txt = key => content?.site?.texts?.[key] || TEXTS[key];
+
+/* Modo administrador: login y edición directa sobre la página.
+   El token de GitHub se guarda cifrado con tu contraseña, solo en este navegador. */
+const VAULT = 'zenith-acceso', SESSION = 'zenith-sesion';
+const localCopies = {};            // fotos recién subidas, mientras GitHub Pages se actualiza
+try { localStorage.removeItem('zenith-github'); } catch (e) {} // borra el token sin cifrar de la versión anterior
+let gh = null;
+try { gh = JSON.parse(sessionStorage.getItem(SESSION)); } catch (e) {}
+editing = !!gh;
+srcFor = p => localCopies[p] || p;
+
+/* ---------- GitHub ---------- */
+async function api(path, options = {}) {
+  const url = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${path}` +
+    (options.method ? '' : `?ref=${encodeURIComponent(gh.branch)}`);
+  const res = await fetch(url, { ...options, cache: 'no-store', headers: { Authorization: 'Bearer ' + gh.token, Accept: 'application/vnd.github+json' } });
+  if (!res.ok) {
+    const msgs = {
+      401: 'El token no es válido o venció.',
+      403: 'Tu token solo puede leer. En GitHub edítalo: elige tu repositorio y pon "Contents" en "Read and write".',
+      404: 'No se encontró el repositorio, la rama o el contenido. Revisa los datos y que el token incluya ese repositorio.',
+      409: 'Hubo dos cambios al mismo tiempo. Inténtalo de nuevo.' };
+    throw Object.assign(new Error(msgs[res.status] || 'Error de GitHub ' + res.status), { status: res.status });
+  }
+  return res.json();
+}
+const toB64 = str => { let bin = ''; new TextEncoder().encode(str).forEach(b => bin += String.fromCharCode(b)); return btoa(bin); };
+const fromB64 = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0)));
+
+async function readRemote() {
+  const file = await api('data/content.json');
+  return { data: JSON.parse(fromB64(file.content)), sha: file.sha, raw: file.content };
+}
+// Aplica un cambio sobre la versión más reciente y la guarda
+async function commit(change, message) {
+  const { data, sha } = await readRemote();
+  data.posts ||= []; data.matches ||= []; data.players ||= [];
+  change(data);
+  await api('data/content.json', { method: 'PUT', body: JSON.stringify({ message, sha, branch: gh.branch, content: toB64(JSON.stringify(data, null, 2) + '\n') }) });
+  content = data;
+}
+async function uploadPhoto(dataUrl) {
+  const path = `uploads/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}.jpg`;
+  await api(path, { method: 'PUT', body: JSON.stringify({ message: 'Subir foto', branch: gh.branch, content: dataUrl.split(',')[1] }) });
+  localCopies[path] = dataUrl;
+  return path;
+}
+async function deletePhotos(paths) {
+  const used = new Set([...content.posts.flatMap(p => p.images), ...(content.players || []).map(p => p.photo), content.site.logo, content.site.heroImage, content.site.aboutImage]);
+  for (const path of paths.filter(p => p && p.startsWith('uploads/') && !used.has(p))) {
+    try {
+      const file = await api(path);
+      await api(path, { method: 'DELETE', body: JSON.stringify({ message: 'Borrar foto', sha: file.sha, branch: gh.branch }) });
+    } catch (e) { console.warn('No se pudo borrar', path, e); }
+  }
+}
+async function shrink(file) {
+  const bmp = await createImageBitmap(file);
+  const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const c = el('canvas', { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#171426'; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.drawImage(bmp, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', .85);
+}
+
+/* ---------- Contraseña ---------- */
+const bytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+async function keyFrom(password, salt) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function lock(data, password) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const enc = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await keyFrom(password, salt), new TextEncoder().encode(JSON.stringify(data)));
+  localStorage.setItem(VAULT, JSON.stringify({ salt: b64(salt), iv: b64(iv), data: b64(enc) }));
+}
+async function unlock(password) {
+  const v = JSON.parse(localStorage.getItem(VAULT));
+  const dec = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(v.iv) }, await keyFrom(password, bytes(v.salt)), bytes(v.data));
+  return JSON.parse(new TextDecoder().decode(dec));
+}
+
+/* ---------- Ventana de formularios ---------- */
+let statusTimer;
+function say(msg, keep) {
+  const s = $('#status'); s.textContent = msg; s.hidden = false;
+  clearTimeout(statusTimer);
+  if (!keep) statusTimer = setTimeout(() => s.hidden = true, 6000);
+}
+
+let busy = false;
+function openForm({ title, fields, values = {}, submit = 'Guardar', save, remove, extra }) {
+  const dlg = $('#editor'), read = {}, error = el('p', { className: 'error', role: 'alert' });
+  const nodes = fields.map(f => {
+    const id = 'f-' + f.key;
+    if (f.type === 'photos') {
+      const list = [...(values[f.key] || [])], thumbs = el('div', { className: 'thumbs' });
+      const draw = () => thumbs.replaceChildren(...list.map((p, i) => el('div', { className: 'thumb' },
+        el('img', { src: srcFor(p), alt: 'Foto ' + (i + 1) }),
+        el('div', {},
+          el('button', { type: 'button', textContent: '‹', ariaLabel: 'Mover antes', onclick: () => { if (i) { [list[i - 1], list[i]] = [list[i], list[i - 1]]; draw(); } } }),
+          el('button', { type: 'button', textContent: '×', ariaLabel: 'Quitar foto', onclick: () => { list.splice(i, 1); draw(); } })))));
+      const input = el('input', { id, type: 'file', accept: 'image/*', multiple: f.max > 1, onchange: async e => {
+        for (const file of [...e.target.files]) {
+          if (f.max === 1) list.length = 0;
+          if (list.length >= f.max) break;
+          try { list.push(await shrink(file)); } catch (err) { error.textContent = 'No se pudo leer la foto. Usa JPG, PNG o WebP.'; }
+        }
+        e.target.value = ''; draw();
+      } });
+      draw(); read[f.key] = () => list;
+      return el('div', {}, el('label', { htmlFor: id, textContent: f.label }), input, thumbs);
+    }
+    if (f.type === 'seasons') {
+      const box = el('div');
+      const row = (t = {}) => {
+        const line = el('div', { className: 'season' }, el('input', { type: 'number', min: 1, required: true, value: t.n || '', placeholder: 'N.º', ariaLabel: 'Temporada' }));
+        for (const [k, label] of [['g', 'Goles'], ['a', 'Asistencias'], ['s', 'Salvadas']]) {
+          const sel = el('select', { ariaLabel: 'Medalla de ' + label }, el('option', { value: '', textContent: label + ': —' }),
+            ...MEDALS.map(m => el('option', { value: m, textContent: `${label}: ${m}` })));
+          sel.value = t[k] || ''; line.append(sel);
+        }
+        line.append(el('button', { type: 'button', className: 'btn danger', textContent: '×', ariaLabel: 'Quitar temporada', onclick: () => line.remove() }));
+        return line;
+      };
+      box.append(...(values[f.key] || []).map(row));
+      read[f.key] = () => [...box.children].map(line => { const [n, g, a, s] = [...line.querySelectorAll('input, select')].map(x => x.value); return { n: Number(n), g, a, s }; });
+      return el('div', {}, el('label', { textContent: f.label }), box, el('button', { type: 'button', className: 'btn', textContent: 'Agregar temporada', onclick: () => box.prepend(row()) }));
+    }
+    if (f.type === 'checkbox') {
+      const input = el('input', { id, type: 'checkbox', checked: !!values[f.key] });
+      read[f.key] = () => input.checked;
+      return el('label', { className: 'check' }, input, f.label);
+    }
+    const input = f.type === 'textarea' ? el('textarea', { id }) : f.type === 'select'
+      ? el('select', { id }, ...f.options.map(o => el('option', { value: o, textContent: o || 'Sin rango' })))
+      : el('input', { id, type: f.type || 'text' });
+    if (f.type === 'number') input.min = 0;
+    if (f.auto) input.autocomplete = f.auto;
+    if (f.minLength) input.minLength = f.minLength;
+    input.required = !!f.required; input.readOnly = !!f.readOnly;
+    input.value = values[f.key] ?? (f.type === 'select' ? f.options[0] : '');
+    read[f.key] = () => f.type === 'number' ? Number(input.value) : f.type === 'password' ? input.value : input.value.trim();
+    return el('div', {}, el('label', { htmlFor: id, textContent: f.label }), input);
+  });
+
+  const main = el('button', { className: 'btn primary', textContent: submit });
+  const task = async (fn, done) => {
+    if (busy) return;
+    busy = true; error.textContent = ''; main.disabled = true; say('Un momento…', true);
+    try { await fn(); dlg.close(); refresh(); say(done); }
+    catch (e) { $('#status').hidden = true; error.textContent = e.message || 'Algo falló.'; }
+    busy = false; main.disabled = false;
+  };
+  const form = el('form', { onsubmit: e => {
+    e.preventDefault();
+    const data = Object.fromEntries(Object.entries(read).map(([k, get]) => [k, get()]));
+    task(() => save(data), 'Guardado.');
+  } },
+    el('h2', { textContent: title }), ...nodes, error,
+    el('div', { className: 'actions' }, main,
+      el('button', { type: 'button', className: 'btn', textContent: 'Cancelar', onclick: () => dlg.close() }),
+      remove && el('button', { type: 'button', className: 'btn danger', textContent: 'Borrar', onclick: () => confirm('¿Seguro que quieres borrarlo?') && task(remove, 'Borrado.') }),
+      extra));
+  dlg.replaceChildren(form);
+  if (!dlg.open) dlg.showModal();
+}
+
+/* ---------- Qué se puede editar ---------- */
+const today = () => new Date().toLocaleDateString('en-CA');
+const newId = prefix => prefix + '-' + Date.now().toString(36);
+const put = (list, item) => { const i = list.findIndex(x => x.id === item.id); if (i < 0) list.push(item); else list[i] = item; };
+
+function editPost(p) {
+  openForm({
+    title: p ? 'Editar noticia' : 'Nueva noticia', submit: p ? 'Guardar' : 'Publicar',
+    values: p || { date: today(), images: [] },
+    fields: [
+      { key: 'images', label: 'Fotos (hasta 10)', type: 'photos', max: 10 },
+      { key: 'title', label: 'Título', required: true },
+      { key: 'text', label: 'Texto', type: 'textarea' },
+      { key: 'category', label: 'Categoría', type: 'select', options: [...new Set([...CATEGORIES, p?.category || CATEGORIES[0]])] },
+      { key: 'date', label: 'Fecha', type: 'date', required: true },
+      { key: 'pinned', label: 'Fijar en la portada', type: 'checkbox' }],
+    save: async d => {
+      for (let i = 0; i < d.images.length; i++) if (d.images[i].startsWith('data:')) d.images[i] = await uploadPhoto(d.images[i]);
+      const post = { ...d, id: p?.id || newId('n') };
+      const old = p?.images || [];
+      await commit(c => put(c.posts, post), 'Noticia: ' + post.title);
+      await deletePhotos(old.filter(x => !post.images.includes(x)));
+    },
+    remove: p && (async () => { await commit(c => { c.posts = c.posts.filter(x => x.id !== p.id); }, 'Borrar noticia'); await deletePhotos(p.images); })
+  });
+}
+
+function editMatch(m) {
+  openForm({
+    title: m ? 'Editar resultado' : 'Nuevo resultado', values: m || { date: today() },
+    fields: [
+      { key: 'rival', label: 'Rival', required: true },
+      { key: 'us', label: 'Puntos Zenith', type: 'number', required: true },
+      { key: 'them', label: 'Puntos rival', type: 'number', required: true },
+      { key: 'game', label: 'Modo', type: 'select', options: ['3v3', '2v2', '1v1'] },
+      { key: 'tournament', label: 'Torneo' },
+      { key: 'date', label: 'Fecha', type: 'date', required: true },
+      { key: 'link', label: 'Enlace a la repetición (opcional)', type: 'url' }],
+    save: d => commit(c => put(c.matches, { ...d, id: m?.id || newId('m') }), 'Resultado contra ' + d.rival),
+    remove: m && (() => commit(c => { c.matches = c.matches.filter(x => x.id !== m.id); }, 'Borrar resultado'))
+  });
+}
+
+function editPlayer(p) {
+  openForm({
+    title: p ? 'Editar jugador' : 'Nuevo jugador', values: { ...p, photos: p?.photo ? [p.photo] : [] },
+    fields: [
+      { key: 'photos', label: 'Foto', type: 'photos', max: 1 },
+      { key: 'name', label: 'Nick', required: true },
+      { key: 'role', label: 'Rol' },
+      ...Object.entries(MODES).map(([key, mode]) => ({ key, label: 'Rango ' + mode, type: 'select', options: ['', ...RANKS] })),
+      { key: 'link', label: 'Enlace a su perfil o tracker (opcional)', type: 'url' }],
+    save: async ({ photos, ...d }) => {
+      let photo = photos[0] || '';
+      if (photo.startsWith('data:')) photo = await uploadPhoto(photo);
+      await commit(c => put(c.players, { ...d, photo, id: p?.id || newId('j') }), 'Jugador: ' + d.name);
+      if (p?.photo && p.photo !== photo) await deletePhotos([p.photo]);
+    },
+    remove: p && (async () => { await commit(c => { c.players = c.players.filter(x => x.id !== p.id); }, 'Borrar jugador'); await deletePhotos([p.photo]); })
+  });
+}
+
+function editStats() {
+  openForm({
+    title: 'Estadísticas del club', values: content.stats || {},
+    fields: [
+      ...Object.entries(STATS).map(([key, label]) => ({ key, label, type: 'number' })),
+      { key: 'playtime', label: 'Tiempo jugado' },
+      { key: 'seasons', label: 'Medallas por temporada', type: 'seasons' }],
+    save: d => {
+      if (d.wins > d.played) throw new Error('Los ganados no pueden superar los partidos jugados.');
+      return commit(c => { c.stats = { ...d, updated: today() }; }, 'Actualizar estadísticas');
+    }
+  });
+}
+
+function editSite() {
+  const labels = { name: 'Nombre del equipo', handle: 'Usuario', tagline: 'Lema', bio: 'Descripción', email: 'Correo de prensa', instagram: 'Instagram (enlace completo)', x: 'X (enlace)', twitch: 'Twitch (enlace)', youtube: 'YouTube (enlace)', tiktok: 'TikTok (enlace)', discord: 'Discord (enlace)' };
+  openForm({
+    title: 'Equipo y redes', values: content.site,
+    fields: Object.entries(labels).map(([key, label]) => ({ key, label, type: key === 'bio' ? 'textarea' : 'text' })),
+    save: d => commit(c => { c.site = { ...c.site, ...d }; }, 'Actualizar equipo')
+  });
+}
+
+function editTexts() {
+  const names = { navResults: 'Menú: resultados', navNews: 'Menú: noticias', navPlayers: 'Menú: jugadores', navStats: 'Menú: estadísticas', results: 'Título de resultados', news: 'Título de noticias', players: 'Título de jugadores', stats: 'Título de estadísticas', read: 'Botón de la portada' };
+  openForm({
+    title: 'Títulos y menú',
+    values: { ...Object.fromEntries(Object.keys(TEXTS).map(k => [k, txt(k)])), categories: CATEGORIES.join(', ') },
+    fields: [...Object.keys(TEXTS).map(key => ({ key, label: names[key] })), { key: 'categories', label: 'Categorías de noticias (separadas por comas)', required: true }],
+    save: ({ categories, ...texts }) => {
+      const list = categories.split(',').map(x => x.trim()).filter(Boolean);
+      return commit(c => { c.site.texts = texts; c.site.categories = list; }, 'Actualizar textos');
+    }
+  });
+}
+
+const SITE_IMAGES = { logo: 'Logo', heroImage: 'Fondo de la portada (si la noticia destacada no tiene foto)', aboutImage: 'Fondo del bloque del equipo' };
+function editImages() {
+  openForm({
+    title: 'Imágenes del sitio',
+    values: Object.fromEntries(Object.keys(SITE_IMAGES).map(k => [k, content.site[k] ? [content.site[k]] : []])),
+    fields: Object.entries(SITE_IMAGES).map(([key, label]) => ({ key, label, type: 'photos', max: 1 })),
+    save: async d => {
+      const next = {}, old = Object.keys(SITE_IMAGES).map(k => content.site[k]);
+      for (const k in SITE_IMAGES) {
+        let photo = d[k][0] || '';
+        if (photo.startsWith('data:')) photo = d[k][0] = await uploadPhoto(photo);
+        next[k] = photo;
+      }
+      await commit(c => Object.assign(c.site, next), 'Actualizar imágenes');
+      await deletePhotos(old);
+    }
+  });
+}
+
+const isExample = x => /^ejemplo-|^m-[123]$/.test(x.id);
+
+// Un solo lugar con todo lo editable
+function openPanel() {
+  const dlg = $('#editor');
+  const row = (name, fn, label = 'Editar') => el('div', { className: 'row' }, el('span', { textContent: name }), el('button', { type: 'button', className: 'btn', textContent: label, onclick: fn }));
+  const group = (title, ...rows) => [el('h3', { textContent: title }), ...rows];
+  const examples = content.posts.some(isExample) || content.matches.some(isExample);
+  dlg.replaceChildren(
+    el('h2', { textContent: 'Editar todo' }),
+    ...group('Página', row('Nombre, lema, descripción y redes', editSite), row('Títulos, menú y categorías', editTexts), row('Logo y fondos', editImages), row('Estadísticas del club', editStats)),
+    ...group('Noticias', row('Nueva noticia', () => editPost(), '+ Agregar'), ...sortPosts(content.posts).map(p => row(p.title, () => editPost(p)))),
+    ...group('Resultados', row('Nuevo resultado', () => editMatch(), '+ Agregar'), ...content.matches.map(m => row(`${m.us} - ${m.them} ${m.rival}`, () => editMatch(m)))),
+    ...group('Jugadores', row('Nuevo jugador', () => editPlayer(), '+ Agregar'), ...content.players.map(p => row(p.name, () => editPlayer(p)))),
+    el('div', { className: 'actions' },
+      examples && el('button', { type: 'button', className: 'btn danger', textContent: 'Borrar todos los ejemplos', onclick: async () => {
+        if (!confirm('¿Borrar las noticias y resultados de ejemplo?')) return;
+        try {
+          await commit(c => { c.posts = c.posts.filter(x => !isExample(x)); c.matches = c.matches.filter(x => !isExample(x)); }, 'Borrar ejemplos');
+          dlg.close(); refresh(); say('Ejemplos borrados.');
+        } catch (e) { say(e.message); }
+      } }) || '',
+      el('button', { type: 'button', className: 'btn primary', textContent: 'Cerrar', onclick: () => dlg.close() })));
+  if (!dlg.open) dlg.showModal();
+}
+
+// Lápiz que aparece sobre cada elemento
+const EDITORS = { post: editPost, match: editMatch, player: editPlayer, stats: editStats, site: editSite };
+tools = (type, item) => editing ? el('button', { type: 'button', className: 'pencil', textContent: '✎', title: 'Editar', ariaLabel: 'Editar',
+  onclick: e => { e.preventDefault(); e.stopPropagation(); EDITORS[type](item); } }) : null;
+
+/* ---------- Entrar y salir ---------- */
+function startSession(data) {
+  sessionStorage.setItem(SESSION, JSON.stringify(data));
+  location.replace(location.pathname);
+}
+function logout() { sessionStorage.removeItem(SESSION); location.replace(location.pathname); }
+
+function openLogin(setup) {
+  let saved = false;
+  try { saved = !!localStorage.getItem(VAULT); } catch (e) {}
+  const user = { key: 'user', label: 'Usuario', required: true, auto: 'username' };
+  const checkUser = u => { if (u.toLowerCase() !== 'admin') throw new Error('Usuario o contraseña incorrectos.'); };
+  const link = (textContent, onclick) => el('button', { type: 'button', className: 'linkbtn', textContent, onclick });
+
+  if (saved && !setup) return openForm({
+    title: 'Ingresar', submit: 'Entrar', values: { user: 'admin' },
+    fields: [user, { key: 'password', label: 'Contraseña', type: 'password', required: true, auto: 'current-password' }],
+    extra: link('Configurar de nuevo', () => openLogin(true)),
+    save: async d => {
+      checkUser(d.user);
+      let data;
+      try { data = await unlock(d.password); } catch (e) { throw new Error('Usuario o contraseña incorrectos.'); }
+      startSession(data);
+    }
+  });
+
+  const onPages = location.hostname.endsWith('.github.io');
+  openForm({
+    title: 'Crear acceso de admin', submit: 'Crear acceso',
+    values: { user: 'admin', branch: 'main', owner: onPages ? location.hostname.split('.')[0] : '', repo: onPages ? location.pathname.split('/').filter(x => x && !x.includes('.'))[0] || location.hostname : '' },
+    fields: [
+      { ...user, readOnly: true },
+      { key: 'password', label: 'Crea una contraseña (mínimo 8 caracteres)', type: 'password', required: true, minLength: 8, auto: 'new-password' },
+      { key: 'again', label: 'Repite la contraseña', type: 'password', required: true, auto: 'new-password' },
+      { key: 'owner', label: 'Usuario de GitHub', required: true },
+      { key: 'repo', label: 'Nombre del repositorio', required: true },
+      { key: 'branch', label: 'Rama', required: true },
+      { key: 'token', label: 'Token de GitHub (solo esta vez)', type: 'password', required: true, auto: 'off' }],
+    save: async d => {
+      if (d.password !== d.again) throw new Error('Las contraseñas no coinciden.');
+      gh = { owner: d.owner, repo: d.repo, branch: d.branch, token: d.token.trim() };
+      try {
+        // Guarda el contenido sin cambios para comprobar que el token puede escribir
+        const { sha, raw } = await readRemote();
+        await api('data/content.json', { method: 'PUT', body: JSON.stringify({ message: 'Comprobar acceso', sha, branch: gh.branch, content: raw.replace(/\s/g, '') }) });
+      } catch (e) { gh = null; throw e; }
+      await lock(gh, d.password);
+      startSession(gh);
+    }
+  });
+}
+
+$('#login').onclick = () => editing ? logout() : openLogin();
+if (editing) {
+  document.body.classList.add('editing');
+  $('#adminbar').hidden = false;
+  $('#login').textContent = 'Cerrar sesión';
+  $('#logout').onclick = logout;
+  $('#all').onclick = () => content && openPanel();
+  $('#addpost').onclick = () => editPost();
+  $('#addmatch').onclick = () => editMatch();
+  $('#addplayer').onclick = () => editPlayer();
+  $('#editstats').onclick = editStats;
+  $('#editsite').onclick = editSite;
+  document.querySelectorAll('.adm').forEach(b => b.hidden = false);
+}
+
+let filter = 'Todo', allMatches = false, slide = 0, timer;
+
+async function load() {
+  if (editing) {
+    try { return (await readRemote()).data; }
+    catch (e) { say(e.message); }
+  }
+  const res = await fetch('data/content.json?t=' + Date.now(), { cache: 'no-store' });
+  if (!res.ok) throw new Error(res.status);
+  return res.json();
+}
+
+function renderProfile() {
+  const s = content.site;
+  document.title = s.name + ' · Noticias';
+  if (s.categories?.length) CATEGORIES.splice(0, CATEGORIES.length, ...s.categories);
+  $('#brandname').textContent = s.name;
+  $('.brand img').src = srcFor(s.logo || 'assets/icon.png');
+  $('link[rel=icon]').href = srcFor(s.logo || 'assets/icon.png');
+  document.querySelectorAll('[data-t]').forEach(n => n.textContent = txt(n.dataset.t));
+  $('#equipo').style.background = s.aboutImage ? `linear-gradient(100deg, rgba(113,56,216,.85), rgba(23,20,38,.7)), url("${srcFor(s.aboutImage)}") center / cover` : '';
+  $('#handle').textContent = s.handle;
+  $('#tagline').textContent = s.tagline;
+  $('#bio').textContent = s.bio;
+  $('#foot').textContent = `© ${new Date().getFullYear()} ${s.name}`;
+  const nets = { instagram: 'Instagram', x: 'X', twitch: 'Twitch', youtube: 'YouTube', tiktok: 'TikTok', discord: 'Discord' };
+  const links = Object.entries(nets)
+    .filter(([k]) => /^https?:\/\//i.test(s[k] || ''))
+    .map(([k, label]) => el('a', { className: 'chip', href: s[k], target: '_blank', rel: 'noopener', textContent: label }));
+  if (s.email) links.push(el('a', { className: 'chip', href: 'mailto:' + s.email, textContent: 'Contacto de prensa' }));
+  $('#socials').replaceChildren(...links);
+}
+
+function renderTabs() {
+  $('#tabs').replaceChildren(...['Todo', ...CATEGORIES].map(c =>
+    el('button', { className: 'tab' + (c === filter ? ' on' : ''), textContent: c, onclick: () => { filter = c; renderTabs(); renderGrid(); } })));
+}
+
+const openPost = p => { location.hash = p.id; };
+const mark = cls => el('img', { className: cls, src: srcFor(content.site.logo || 'assets/logo.jpg'), alt: '' });
+
+// Portada: las fijadas y las más recientes
+function renderHero() {
+  const list = sortPosts(content.posts).slice(0, 3);
+  const hero = $('#hero');
+  clearInterval(timer);
+  if (!list.length) { hero.replaceChildren(mark('mark')); return; }
+  const show = n => {
+    slide = n % list.length;
+    const p = list[slide];
+    hero.replaceChildren(...[
+      p.images[0] || content.site.heroImage ? el('img', { className: 'bg', src: srcFor(p.images[0] || content.site.heroImage), alt: '' }) : mark('mark'),
+      el('div', { className: 'shade' }),
+      el('div', { className: 'wrap' },
+        el('span', { className: 'tag', textContent: p.category }),
+        el('h1', { textContent: p.title }),
+        tools('post', p),
+        el('button', { className: 'btn light', textContent: txt('read'), onclick: () => openPost(p) })),
+      list.length > 1 && el('div', { className: 'dots' }, ...list.map((_, i) =>
+        el('button', { className: i === slide ? 'on' : '', ariaLabel: 'Destacado ' + (i + 1), onclick: () => { clearInterval(timer); show(i); } })))
+    ].filter(Boolean));
+  };
+  show(0);
+  if (!editing && list.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+    timer = setInterval(() => { if (!hero.matches(':hover, :focus-within') && !$('#viewer').open) show(slide + 1); }, 6000);
+}
+
+function renderMatches() {
+  const list = [...(content.matches || [])].sort((a, b) => b.date.localeCompare(a.date));
+  const cards = list.slice(0, allMatches ? list.length : 3).map(m => {
+    const res = m.us > m.them ? ['v', 'Victoria'] : m.us < m.them ? ['d', 'Derrota'] : ['e', 'Empate'];
+    const team = (name, score, lost) => el('div', { className: 'team' + (lost ? ' lost' : '') }, el('span', { textContent: name }), el('span', { textContent: score }));
+    const linked = !editing && /^https?:\/\//i.test(m.link || '');
+    return el(linked ? 'a' : 'div', linked ? { className: 'match ' + res[0], href: m.link, target: '_blank', rel: 'noopener' } : { className: 'match ' + res[0] },
+      el('div', { className: 'meta' }, el('span', { textContent: m.game }), el('span', { textContent: formatDate(m.date) })),
+      team(content.site.name, m.us, m.us < m.them),
+      team(m.rival, m.them, m.them < m.us),
+      el('div', { className: 'foot' }, el('span', { textContent: m.tournament }), el('span', { className: 'res', textContent: res[1] })),
+      tools('match', m));
+  });
+  $('#matches').replaceChildren(...(cards.length ? cards : [el('p', { className: 'empty', textContent: 'Todavía no hay resultados.' })]));
+  $('#more').hidden = list.length <= 3;
+  $('#more').textContent = allMatches ? 'Ver menos' : 'Ver todos los resultados';
+}
+
+function renderGrid() {
+  const posts = sortPosts(content.posts).filter(p => filter === 'Todo' || p.category === filter);
+  const cards = posts.map((p, i) => el('article', { className: 'card' + (i === 0 && posts.length > 2 ? ' big' : ''), tabIndex: 0, onclick: () => openPost(p), onkeydown: e => { if (e.key === 'Enter' && e.target === e.currentTarget) openPost(p); } },
+    tools('post', p),
+    el('span', { className: 'pic' }, p.images[0] ? el('img', { src: srcFor(p.images[0]), alt: '', loading: 'lazy' }) : mark('ph')),
+    el('div', { className: 'cat', textContent: p.category }),
+    el('h3', { textContent: p.title }),
+    el('div', { className: 'date', textContent: formatDate(p.date) })));
+  $('#grid').replaceChildren(...(cards.length ? cards : [el('p', { className: 'empty', textContent: 'Todavía no hay publicaciones aquí.' })]));
+}
+
+const rankClass = r => r ? 'rk-' + r.split(' ')[0].normalize('NFD').replace(/[^a-z]/gi, '').toLowerCase() : 'rk-no';
+
+function renderPlayers() {
+  const cards = (content.players || []).map(p => {
+    const linked = /^https?:\/\//i.test(p.link || '');
+    return el('article', { className: 'player' },
+      tools('player', p),
+      el('div', { className: 'pic' }, p.photo ? el('img', { src: srcFor(p.photo), alt: p.name, loading: 'lazy' }) : mark('ph')),
+      el('div', { className: 'pdata' },
+        el('div', { className: 'cat', textContent: p.role }),
+        el('h3', { textContent: p.name }),
+        ...Object.entries(MODES).map(([k, mode]) => el('div', { className: 'rank ' + rankClass(p[k]) },
+          el('span', { textContent: mode }), el('b', { textContent: p[k] || 'Sin rango' }))),
+        linked && el('a', { className: 'chip', href: p.link, target: '_blank', rel: 'noopener', textContent: 'Ver perfil' })));
+  });
+  $('#players').replaceChildren(...(cards.length ? cards : [el('p', { className: 'empty', textContent: 'Pronto presentaremos a los jugadores.' })]));
+}
+
+function renderStats() {
+  const s = content.stats;
+  $('#estadisticas').hidden = !s && !editing;
+  if (!s) return;
+  const num = n => Number(n || 0).toLocaleString('es-CL');
+  const avg = n => s.played ? (n / s.played).toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '0';
+  const box = (label, value, note) => el('div', { className: 'stat' }, el('span', { textContent: label }), el('b', { textContent: value }), note && el('small', { textContent: note }));
+  const row = (label, value) => el('div', { className: 'srow' }, el('span', { textContent: label }), el('b', { textContent: value }));
+  const medal = (tier, label) => el('i', { className: 'medal ' + (MEDALS.includes(tier) ? tier : ''), title: `${label}: ${tier || 'sin medalla'}`, textContent: label[0] });
+
+  const seasons = [...(s.seasons || [])].sort((a, b) => b.n - a.n).map(t => el('div', { className: 'srow' },
+    el('span', { textContent: 'Temporada ' + t.n }),
+    el('span', { className: 'medals' }, medal(t.g, 'Goles'), medal(t.a, 'Asistencias'), medal(t.s, 'Salvadas'))));
+
+  $('#updated').textContent = s.updated ? 'Actualizado el ' + formatDate(s.updated) : '';
+  $('#stats').replaceChildren(
+    el('div', { className: 'bigstats' },
+      box(STATS.played, num(s.played), `${num(s.wins)} ganados`),
+      box('Ganado', (s.played ? Math.round(100 * s.wins / s.played) : 0) + '%'),
+      box(STATS.goals, num(s.goals), avg(s.goals) + ' por partido'),
+      box(STATS.assists, num(s.assists), avg(s.assists) + ' por partido'),
+      box(STATS.saves, num(s.saves), avg(s.saves) + ' por partido')),
+    el('div', { className: 'scols' },
+      el('div', {}, ...['aerial', 'long', 'backwards', 'overtime', 'turtle'].map(k => row(STATS[k], num(s[k]))), row('Tiempo jugado', s.playtime || '—')),
+      el('div', {}, ...seasons)));
+}
+
+// Cada publicación tiene su propio enlace: tusitio.com/#id
+function openFromHash() {
+  const dlg = $('#viewer');
+  const p = content.posts.find(x => x.id === decodeURIComponent(location.hash.slice(1)));
+  if (!p) { if (dlg.open) dlg.close(); return; }
+  let i = 0, media = null;
+  if (p.images.length) {
+    const img = el('img', { alt: p.title });
+    const count = el('span', { className: 'count' });
+    const show = n => { i = (n + p.images.length) % p.images.length; img.src = srcFor(p.images[i]); count.textContent = `${i + 1} / ${p.images.length}`; };
+    media = el('div', { className: 'media' }, img);
+    if (p.images.length > 1) media.append(
+      el('button', { className: 'arrow prev', textContent: '‹', ariaLabel: 'Foto anterior', onclick: () => show(i - 1) }),
+      el('button', { className: 'arrow next', textContent: '›', ariaLabel: 'Foto siguiente', onclick: () => show(i + 1) }),
+      count);
+    show(0);
+  }
+  const share = el('button', { className: 'btn', textContent: 'Copiar enlace', onclick: async () => {
+    try { await navigator.clipboard.writeText(location.href); share.textContent = 'Enlace copiado'; }
+    catch (e) { share.textContent = 'Copia la dirección del navegador'; }
+  } });
+  $('#post').className = 'post' + (media ? '' : ' solo');
+  $('#post').replaceChildren(...[media, el('div', { className: 'info' },
+    el('div', { className: 'cat', textContent: p.category }),
+    el('h2', { textContent: p.title }),
+    el('div', { className: 'date', textContent: formatDate(p.date) }),
+    el('p', { className: 'body', textContent: p.text }),
+    share)].filter(Boolean));
+  if (!dlg.open) dlg.showModal();
+}
+
+// Vuelve a dibujar todo después de un cambio
+function refresh() {
+  if (!content) return;
+  renderProfile(); renderHero(); renderMatches(); renderPlayers(); renderStats(); renderTabs(); renderGrid();
+  if ($('#viewer').open) $('#viewer').close();
+}
+
+load().then(data => {
+  content = data;
+  content.matches ||= []; content.players ||= [];
+  renderProfile(); renderHero(); renderMatches(); renderPlayers(); renderStats(); renderTabs(); renderGrid(); openFromHash();
+  $('#more').onclick = () => { allMatches = !allMatches; renderMatches(); };
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  window.addEventListener('hashchange', openFromHash);
+  $('#viewer').addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
+  $('#viewer').addEventListener('click', e => { if (e.target.id === 'viewer') e.target.close(); });
+  $('#close').onclick = () => $('#viewer').close();
+  if (location.hash === '#login' && !editing) openLogin();
+}).catch(() => {
+  $('#grid').replaceChildren(el('p', { className: 'empty', textContent: 'No se pudo cargar el contenido. La página debe abrirse desde un servidor (por ejemplo, GitHub Pages).' }));
+});
+
+</script>
 </body>
 </html>
