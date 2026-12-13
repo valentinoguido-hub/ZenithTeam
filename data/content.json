@@ -62,14 +62,14 @@
       "id": "m-1"
     },
     {
-      "id": "m-2",
+      "rival": "Rival Estándar",
+      "us": 3,
+      "them": 5,
       "game": "3v3",
-      "tournament": "Torneo de ejemplo",
-      "rival": "Rival de ejemplo B",
-      "us": 1,
-      "them": 2,
-      "date": "2026-12-08",
-      "link": ""
+      "tournament": "Casual",
+      "date": "2026-12-12",
+      "link": "",
+      "id": "m-2"
     },
     {
       "id": "m-3",
