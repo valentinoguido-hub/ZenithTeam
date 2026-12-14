@@ -239,9 +239,10 @@ nav.main a{font-size:14px}
 <main>
   <section class="hero" id="hero" aria-label="Destacados"></section>
   <section class="section wrap" id="torneos">
-    <div class="shead"><h2 data-t="tournaments">Torneos</h2><span class="date" data-t="timezone">Horarios de Chile</span><button class="btn primary adm" id="addtour" hidden>+ Torneo propio</button><button class="btn adm" id="addslot" hidden>+ Horario diario</button><div class="tabs" id="tourtabs"></div></div>
+    <div class="shead"><h2 data-t="tournaments">Torneos</h2><span class="date" data-t="timezone">Horarios de Chile</span><button class="btn primary adm" id="addtour" hidden>+ Torneo propio</button><div class="tabs" id="tourtabs"></div></div>
     <div id="tours"></div>
     <p class="date" data-t="tournote"></p>
+    <p class="date" id="autoinfo"></p>
   </section>
   <section class="section wrap" id="resultados">
     <div class="shead"><h2 data-t="results">Resultados</h2><button class="btn primary adm" id="addmatch" hidden>+ Resultado</button></div>
@@ -267,7 +268,7 @@ nav.main a{font-size:14px}
     <button class="btn light adm" id="editsite" hidden>✎ Editar equipo y redes</button>
   </div></section>
 </main>
-<footer><div class="wrap"><span id="foot"></span><span id="handle"></span><span>v7</span><button class="linkbtn" id="login">Ingresar</button></div></footer>
+<footer><div class="wrap"><span id="foot"></span><span id="handle"></span><span>v8</span><button class="linkbtn" id="login">Ingresar</button></div></footer>
 <div id="adminbar" hidden><span>Modo admin</span><button class="btn light" id="all">✎ Editar todo</button><button class="btn" id="logout">Salir</button></div>
 <dialog id="editor"></dialog>
 <div id="status" role="status" hidden></div>
@@ -302,8 +303,8 @@ let tools = () => null;
 const TEXTS = { navResults: 'Resultados', navNews: 'Noticias', navPlayers: 'Jugadores', navStats: 'Estadísticas',
   results: 'Resultados', news: 'Últimas noticias', players: 'Jugadores', stats: 'Estadísticas del club', read: 'Leer noticia',
   navTournaments: 'Torneos', tournaments: 'Torneos', timezone: 'Horario South America',
-  tournote: 'Horarios referenciales en hora de Brasilia (UTC-3). Pueden cambiar: confírmalos dentro del juego.' };
-const txt = key => { const v = content?.site?.texts?.[key]; return v && v !== 'Horarios de Chile' ? v : TEXTS[key]; };
+  tournote: 'Horarios en UTC-3, tomados de Rocket League Garage. Pueden cambiar: confírmalos dentro del juego.' };
+const txt = key => { const v = content?.site?.texts?.[key]; return v && v !== 'Horarios de Chile' && !v.startsWith('Horarios referenciales') ? v : TEXTS[key]; };
 
 // Horario diario de South America en UTC-3 (days: 0 = domingo). El admin puede cambiarlo todo.
 const WEEK = [0, 1, 2, 3, 4, 5, 6];
@@ -363,7 +364,7 @@ async function uploadPhoto(dataUrl) {
   return path;
 }
 async function deletePhotos(paths) {
-  const used = new Set([...content.posts.flatMap(p => p.images), ...(content.players || []).map(p => p.photo), content.site.logo, content.site.heroImage, content.site.aboutImage, ...(content.tournaments || []).map(t => t.image), ...(content.schedule || []).map(t => t.image)]);
+  const used = new Set([...content.posts.flatMap(p => p.images), ...(content.players || []).map(p => p.photo), content.site.logo, content.site.heroImage, content.site.aboutImage, content.site.img2, content.site.img3, ...(content.tournaments || []).map(t => t.image), ...(content.schedule || []).map(t => t.image)]);
   for (const path of paths.filter(p => p && p.startsWith('uploads/') && !used.has(p))) {
     try {
       const file = await api(path);
@@ -595,7 +596,6 @@ function editSlot(t) {
       { key: 'mode', label: 'Modo', type: 'select', options: ['3v3', '2v2', '1v1', 'Extra', 'Rotativo'] },
       { key: 'time', label: 'Hora South America (UTC-3)', type: 'time', required: true },
       { key: 'days', label: 'Días en que se juega', type: 'days' },
-      { key: 'players', label: 'Jugadores que participan', type: 'lineup' },
       { key: 'info', label: 'Detalles (opcional)', type: 'textarea' },
       { key: 'link', label: 'Enlace (opcional)', type: 'url' },
       { key: 'photos', label: 'Imagen del torneo (opcional)', type: 'photos', max: 1 }],
@@ -607,6 +607,25 @@ function editSlot(t) {
       if (t?.image && t.image !== image) await deletePhotos([t.image]);
     },
     remove: t && (async () => { await commit(c => { c.schedule = c.schedule.filter(x => x.id !== t.id); }, 'Borrar horario'); await deletePhotos([t.image]); })
+  });
+}
+
+// Un torneo de un día concreto: lo que se anote aquí no pasa al día siguiente
+function editEvent(t) {
+  openForm({
+    title: `${t.name} · ${formatDate(t.date)} ${t.time}`,
+    values: { players: t.players, title: t.name, info: t.info, link: t.link, hidden: t.hidden },
+    fields: [
+      { key: 'players', label: 'Jugadores que participan', type: 'lineup' },
+      { key: 'title', label: 'Nombre que se muestra', required: true },
+      { key: 'info', label: 'Detalles (opcional)', type: 'textarea' },
+      { key: 'link', label: 'Enlace (opcional)', type: 'url' },
+      { key: 'hidden', label: 'Ocultar este torneo a los visitantes', type: 'checkbox' }],
+    save: d => commit(c => {
+      const limit = new Date(Date.now() - 3 * DAY).toISOString().slice(0, 10);
+      c.lineups = Object.fromEntries(Object.entries(c.lineups || {}).filter(([k]) => k >= limit));
+      c.lineups[t.key] = d;
+    }, 'Alineación: ' + d.title)
   });
 }
 
@@ -646,7 +665,7 @@ function editTexts() {
   });
 }
 
-const SITE_IMAGES = { logo: 'Logo', heroImage: 'Fondo de la portada (si la noticia destacada no tiene foto)', aboutImage: 'Fondo del bloque del equipo' };
+const SITE_IMAGES = { img2: 'Imagen de los torneos 2v2', img3: 'Imagen de los torneos 3v3', logo: 'Logo', heroImage: 'Fondo de la portada (si la noticia destacada no tiene foto)', aboutImage: 'Fondo del bloque del equipo' };
 function editImages() {
   openForm({
     title: 'Imágenes del sitio',
@@ -678,7 +697,7 @@ function openPanel() {
     ...group('Página', row('Nombre, lema, descripción y redes', editSite), row('Títulos, menú y categorías', editTexts), row('Logo y fondos', editImages), row('Estadísticas del club', editStats)),
     ...group('Noticias', row('Nueva noticia', () => editPost(), '+ Agregar'), ...sortPosts(content.posts).map(p => row(p.title, () => editPost(p)))),
     ...group('Torneos', row('Nuevo torneo', () => editTour(), '+ Agregar'), ...(content.tournaments || []).map(t => row(`${t.name} (${t.mode})`, () => editTour(t)))),
-    ...group('Horarios diarios', row('Nuevo horario', () => editSlot(), '+ Agregar'), ...(content.schedule || SCHEDULE).map(t => row(`${t.time} · ${t.name}`, () => editSlot(t)))),
+    ...group('Horarios de respaldo (solo si falla la actualización automática)', row('Nuevo horario', () => editSlot(), '+ Agregar'), ...(content.schedule || SCHEDULE).map(t => row(`${t.time} · ${t.name}`, () => editSlot(t)))),
     ...group('Resultados', row('Nuevo resultado', () => editMatch(), '+ Agregar'), ...content.matches.map(m => row(`${m.us} - ${m.them} ${m.rival}`, () => editMatch(m)))),
     ...group('Jugadores', row('Nuevo jugador', () => editPlayer(), '+ Agregar'), ...content.players.map(p => row(p.name, () => editPlayer(p)))),
     el('div', { className: 'actions' },
@@ -694,7 +713,7 @@ function openPanel() {
 }
 
 // Lápiz que aparece sobre cada elemento
-const EDITORS = { post: editPost, match: editMatch, player: editPlayer, tour: editTour, slot: editSlot, stats: editStats, site: editSite };
+const EDITORS = { post: editPost, match: editMatch, player: editPlayer, tour: editTour, slot: editSlot, event: editEvent, stats: editStats, site: editSite };
 tools = (type, item) => editing ? el('button', { type: 'button', className: 'pencil', textContent: '✎', title: 'Editar', ariaLabel: 'Editar',
   onclick: e => { e.preventDefault(); e.stopPropagation(); EDITORS[type](item); } }) : null;
 
@@ -760,7 +779,6 @@ if (editing) {
   $('#addpost').onclick = () => editPost();
   $('#addmatch').onclick = () => editMatch();
   $('#addtour').onclick = () => editTour();
-  $('#addslot').onclick = () => editSlot();
   $('#addplayer').onclick = () => editPlayer();
   $('#editstats').onclick = editStats;
   $('#editsite').onclick = editSite;
@@ -935,9 +953,45 @@ const dayLabel = date => {
   return diff === 0 ? 'Hoy' : diff === 1 ? 'Mañana' : formatDate(date);
 };
 
+// Horarios que GitHub actualiza solo (data/horarios.json)
+let auto = null;
+async function loadSchedule() {
+  const owner = location.hostname.endsWith('.github.io') && location.hostname.split('.')[0];
+  const repo = location.pathname.split('/').filter(x => x && !x.includes('.'))[0];
+  // Primero directo del repositorio, así no depende de que Pages vuelva a publicar
+  const urls = [owner && repo && `https://raw.githubusercontent.com/${owner}/${repo}/main/data/horarios.json`, 'data/horarios.json'];
+  for (const url of urls.filter(Boolean)) {
+    try {
+      const res = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) { auto = await res.json(); break; }
+    } catch (e) {}
+  }
+  if (content) renderTours();
+}
+loadSchedule();
+setInterval(loadSchedule, 10 * 60000);
+
+// Cada torneo de cada día tiene su propia alineación
+function occurrences() {
+  const live = (auto?.events || []).map(e => {
+    const local = new Date(Date.parse(e.utc) - 3 * 3600000).toISOString();
+    return { name: e.name, date: local.slice(0, 10), time: local.slice(11, 16) };
+  }).filter(t => startOf(t) > nowSA() - 30 * 60000);
+  // Si la actualización automática falla, se usa el horario de respaldo
+  const base = live.length ? live : (content.schedule || SCHEDULE)
+    .map(x => ({ name: x.name, mode: x.mode, date: nextDate(x), time: x.time, image: x.image }))
+    .filter(t => t.date && ['2v2', '3v3'].includes(t.mode));
+  return base.map(t => {
+    const key = `${t.date}T${t.time}|${t.name}`, own = content.lineups?.[key] || {};
+    const mode = t.mode || t.name.split(' ')[0];
+    return { ...t, mode, key, daily: true, players: own.players || [], info: own.info, link: own.link, hidden: own.hidden,
+      name: own.title || t.name, image: t.image || content.site['img' + mode[0]] };
+  });
+}
+
 function renderTours() {
   const own = content.tournaments || [];
-  const daily = (content.schedule || SCHEDULE).map(x => ({ ...x, daily: true, date: nextDate(x), slot: x })).filter(x => x.date);
+  const daily = occurrences().filter(t => editing || !t.hidden);
   const all = [...own, ...daily];
   const modes = ['Todos', ...new Set(['1v1', '2v2', '3v3', ...all.map(t => t.mode)].filter(m => all.some(t => t.mode === m)))];
   if (!modes.includes(tourFilter)) tourFilter = 'Todos';
@@ -951,8 +1005,8 @@ function renderTours() {
     const lineup = (t.players || []).map(id => (content.players || []).find(p => p.id === id)).filter(Boolean);
     const linked = /^https?:\/\//i.test(t.link || '');
     const art = 'banner m-' + String(t.mode).toLowerCase();
-    return el('article', { className: 'tour' + (i === 0 ? ' first' : '') + (over(t) ? ' done' : '') },
-      tools(t.daily ? 'slot' : 'tour', t.daily ? t.slot : t),
+    return el('article', { className: 'tour' + (i === 0 ? ' first' : '') + (over(t) || t.hidden ? ' done' : '') },
+      tools(t.daily ? 'event' : 'tour', t),
       el('div', { className: art },
         t.image ? el('img', { src: srcFor(t.image), alt: '' }) : el('span', { className: 'art', textContent: t.mode }),
         el('div', { className: 'when' }, el('b', { textContent: t.time }), el('span', { textContent: dayLabel(t.date) })),
@@ -964,6 +1018,7 @@ function renderTours() {
         el('img', { src: srcFor(p.photo || content.site.logo || 'assets/logo.jpg'), alt: '' }),
         el('figcaption', { textContent: p.name })))));
   });
+  $('#autoinfo').textContent = !auto ? '' : daily.length && auto.events?.length ? 'Actualizado automáticamente el ' + new Date(auto.updated).toLocaleString('es-CL', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : '';
   $('#tours').replaceChildren(...(cards.length ? cards : [el('p', { className: 'empty', textContent: 'No hay torneos programados.' })]));
 }
 setInterval(() => { if (content && !$('#editor').open) renderTours(); }, 30000);
