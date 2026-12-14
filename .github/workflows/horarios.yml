@@ -31,18 +31,46 @@ jobs:
               return [{'name': html.unescape(n).strip(), 'utc': t.replace(' ', 'T') + 'Z'}
                       for n, t in found if html.unescape(n).strip() in WANTED]
 
+          def describe(page):
+              title = re.search(r'<title>(.*?)</title>', page, re.S)
+              print('--- Diagnóstico ---')
+              print('Título:', title[1].strip() if title else '(sin título)')
+              print('Tamaño:', len(page))
+              for word in ('rlg-tournament__item', 'region-form', 'updateTournamentRegionPref', 'csrf_token', 'filterRegion', 'captcha', 'challenge'):
+                  print(word, page.count(word))
+              at = page.find('updateTournamentRegionPref')
+              if at >= 0:
+                  print(re.sub(r'(value=.)[0-9a-f]{16,}', r'\1***', page[max(0, at - 200):at + 700]))
+
+          def find_token(page):
+              at = page.find('updateTournamentRegionPref')
+              if at < 0:
+                  return None
+              form = page[at:page.find('</form>', at)]
+              for tag in re.findall(r'<input[^>]*>', form):
+                  if 'csrf_token' in tag:
+                      value = re.search(r'value\s*=\s*["\']([^"\']+)', tag)
+                      return value[1] if value else ''
+              return ''
+
           def download():
               opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
-              opener.addheaders = [('User-Agent', 'ZenithTeamHorarios/1.0')]
+              opener.addheaders = [('User-Agent', 'ZenithTeamHorarios/1.0'), ('Accept', 'text/html')]
               def get(url, data=None):
                   return opener.open(url, data, timeout=30).read().decode('utf-8', 'replace')
               first = get(BASE + '/tournaments')
-              token = re.search(r'id="rlg-tournament-region-form".*?name="csrf_token" value="(\w+)"', first, re.S)
-              if not token:
+              token = find_token(first)
+              if token is None:
+                  describe(first)
                   raise SystemExit('No se encontró el selector de región.')
-              get(BASE + '/functions/updateTournamentRegionPref.php',
-                  urllib.parse.urlencode({'csrf_token': token[1], 'region': 'SAM'}).encode())
-              return get(BASE + '/tournaments')
+              fields = {'region': 'SAM'}
+              if token:
+                  fields['csrf_token'] = token
+              get(BASE + '/functions/updateTournamentRegionPref.php', urllib.parse.urlencode(fields).encode())
+              page = get(BASE + '/tournaments')
+              if not re.search(r'value="SAM"[^>]*selected', page):
+                  describe(page)
+              return page
 
           def merge(old, new, now):
               stamp = lambda d: d.strftime('%Y-%m-%dT%H:%M:%SZ')
