@@ -1,0 +1,73 @@
+name: Actualizar horarios
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'   # cada 3 horas
+  workflow_dispatch:          # botón "Run workflow" para probarlo
+
+permissions:
+  contents: write
+
+jobs:
+  horarios:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leer horarios de South America
+        run: |
+          cat > "$RUNNER_TEMP/horarios.py" <<'PY'
+          import datetime as dt, html, http.cookiejar, json, pathlib, re, urllib.parse, urllib.request
+
+          BASE = 'https://rocket-league.com'
+          FILE = pathlib.Path('data/horarios.json')
+          WANTED = {'2v2 Soccar', '3v3 Soccar'}   # torneos que se muestran
+
+          def parse(page):
+              if not re.search(r'value="SAM"[^>]*selected', page):
+                  raise SystemExit('La página no quedó en la región South America.')
+              found = re.findall(r'<h2>([^<]+)</h2>(?:(?!<h2>).){0,400}?data-time="([\d-]+ [\d:]+)"', page, re.S)
+              if not found:
+                  raise SystemExit('No se encontraron torneos: puede que la página haya cambiado.')
+              return [{'name': html.unescape(n).strip(), 'utc': t.replace(' ', 'T') + 'Z'}
+                      for n, t in found if html.unescape(n).strip() in WANTED]
+
+          def download():
+              opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+              opener.addheaders = [('User-Agent', 'ZenithTeamHorarios/1.0')]
+              def get(url, data=None):
+                  return opener.open(url, data, timeout=30).read().decode('utf-8', 'replace')
+              first = get(BASE + '/tournaments')
+              token = re.search(r'id="rlg-tournament-region-form".*?name="csrf_token" value="(\w+)"', first, re.S)
+              if not token:
+                  raise SystemExit('No se encontró el selector de región.')
+              get(BASE + '/functions/updateTournamentRegionPref.php',
+                  urllib.parse.urlencode({'csrf_token': token[1], 'region': 'SAM'}).encode())
+              return get(BASE + '/tournaments')
+
+          def merge(old, new, now):
+              stamp = lambda d: d.strftime('%Y-%m-%dT%H:%M:%SZ')
+              # conserva el torneo que ya empezó hace menos de una hora
+              running = [e for e in old if stamp(now - dt.timedelta(hours=1)) <= e['utc'] <= stamp(now)]
+              both = {(e['utc'], e['name']): e for e in running + new}
+              return [both[k] for k in sorted(both)]
+
+          if __name__ == '__main__':
+              now = dt.datetime.now(dt.timezone.utc)
+              old = json.loads(FILE.read_text()).get('events', []) if FILE.exists() else []
+              events = merge(old, parse(download()), now)
+              if events != old:
+                  FILE.parent.mkdir(exist_ok=True)
+                  FILE.write_text(json.dumps({'updated': now.strftime('%Y-%m-%dT%H:%M:%SZ'),
+                      'source': BASE + '/tournaments', 'events': events}, indent=2) + '\n')
+              print(len(events), 'torneos')
+          PY
+          python3 "$RUNNER_TEMP/horarios.py"
+      - name: Guardar cambios
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/horarios.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m 'Actualizar horarios de torneos'
+          git pull --rebase
+          git push
