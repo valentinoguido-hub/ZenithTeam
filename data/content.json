@@ -314,5 +314,17 @@
       "image": "",
       "id": "s6"
     }
-  ]
+  ],
+  "lineups": {
+    "2026-12-16T19:30|2v2 Soccar": {
+      "players": [
+        "j-1",
+        "j-mxl583jv"
+      ],
+      "title": "2v2 Soccar",
+      "info": "",
+      "link": "",
+      "hidden": false
+    }
+  }
 }
